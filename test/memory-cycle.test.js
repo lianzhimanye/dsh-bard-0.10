@@ -75,22 +75,23 @@ test('note_write / note_read / note_list - 纸条能写能读能列', () => {
     })
     .then((text) => {
       assert.match(String(text), /那天的雨很大。/)
-      assert.match(String(text), /字迹/)
+      assert.match(String(text), /内容还算清楚。/)
     })
 })
 
 test('note_write - 超长内容被拒绝或截断，不炸掉', () => {
-  const { map, exec } = setup(1)
+  const { persona, map, exec } = setup(1)
   const huge = '雨'.repeat(MAX_NOTE_CHARS + 100)
   return Promise.resolve(map.get('note_write').execute({ name: '长信', content: huge }, exec)).then((reply) => {
     assert.ok(String(reply).length > 0, '必须有回复')
-    const noted = listNotes().find((n) => n.name === '长信')
+    const noted = listNotes(persona.id).find((n) => n.name === '长信')
     if (noted) assert.ok(noted.chars <= MAX_NOTE_CHARS, `落盘后不能超字数：${noted.chars}`)
   })
 })
 
 test('readNote - 读不存在的纸条给出人话错误', () => {
-  assert.throws(() => readNote('根本不存在的纸条'), /./)
+  const { persona } = setup(0)
+  assert.throws(() => readNote(persona.id, '根本不存在的纸条'), /./)
 })
 
 test('沉积池 - 去重、抽卡、清空', () => {
@@ -105,11 +106,16 @@ test('沉积池 - 去重、抽卡、清空', () => {
 })
 
 test('writeNote - 空名字、空内容都直接报错', () => {
-  assert.throws(() => writeNote('', '无名的句子。'), /文件名不能为空/)
-  assert.throws(() => writeNote('空纸', '   '), /./)
+  const { persona } = setup(0)
+  assert.throws(() => writeNote(persona.id, '', '无名的句子。'), /文件名不能为空/)
+  assert.throws(() => writeNote(persona.id, '空纸', '   '), /./)
   // 标点/非法字符会被洗掉，剩下正气的气氛词
-  const named = writeNote('雨/夜:*?', '那天的雨很大。')
+  const named = writeNote(persona.id, '雨/夜:*?', '那天的雨很大。')
   assert.ok(typeof named === 'string' && !/[\\/:*?"<>|]/.test(named), `名字应被清洗：${named}`)
+})
+
+test('writeNote - 没有 personaId 不许落盘', () => {
+  assert.throws(() => writeNote('', '雨夜', '那天的雨很大。'), /缺少 personaId/)
 })
 
 test.after(() => {
