@@ -349,7 +349,7 @@ window.__ModuleLoader__.load({
         setOpenState(!open)
       }
       return h('div', { style: S.section }, [
-        h('div', { key: 'h', className: 'dsh-bard-section-head', style: S.sectionHeader, role: 'button', tabIndex: 0, onClick: toggle, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } } }, [
+        h('div', { key: 'h', className: 'dsh-bard-section-head', style: S.sectionHeader, role: 'button', 'aria-expanded': open, tabIndex: 0, onClick: toggle, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } } }, [
           h('span', { key: 't' }, props.title),
           h(Icon, { key: 'a', name: open ? 'chevronDown' : 'chevronRight', size: 11, style: { color: 'var(--dsw-alias-label-secondary)' } }),
         ]),
@@ -365,7 +365,7 @@ window.__ModuleLoader__.load({
           if (selection && selection.toString().length > 0) return
           onActivate()
         },
-        onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onActivate() } },
+        onKeyDown: (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onActivate() } },
       }
     }
 
@@ -1313,7 +1313,7 @@ window.__ModuleLoader__.load({
           .then((res) => { if (live) setCurves(Array.isArray(res.curves) ? res.curves : []) })
           .catch(() => { if (live) setCurves([]) })
         return () => { live = false }
-      }, [persona.id])
+      }, [persona.id, persona.memories])
 
       const curveById = useMemo(() => {
         const map = new Map()
@@ -1420,12 +1420,15 @@ window.__ModuleLoader__.load({
       const [selectedId, setSelectedId] = useState('')
 
       const notify = useCallback((text, kind) => { setNotice({ text, kind: kind === 'error' ? 'error' : 'info' }) }, [])
+      const request = useRef(0)
       const load = useCallback(async () => {
+        const id = ++request.current
         try {
           const next = await call('/memory/state')
+          if (id !== request.current) return
           setState(next)
           setFailure('')
-        } catch (error) { setFailure(String((error && error.message) || error)) }
+        } catch (error) { if (id === request.current) setFailure(String((error && error.message) || error)) }
       }, [])
 
       useEffect(() => { load() }, [load])
@@ -1447,7 +1450,7 @@ window.__ModuleLoader__.load({
       const selected = personas.find((p) => p.id === effectiveId)
 
       return [
-        notice ? h('div', { key: 'n', style: notice.kind === 'error' ? S.alert : S.ok }, notice.text) : null,
+        notice ? h('div', { key: 'n', role: notice.kind === 'error' ? 'alert' : 'status', style: notice.kind === 'error' ? S.alert : S.ok }, notice.text) : null,
 
         personas.length === 0
           ? h('div', { key: 'empty', className: 'dsh-bard-card', style: { ...S.card, textAlign: 'center', padding: '80px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' } }, [
@@ -1516,12 +1519,17 @@ window.__ModuleLoader__.load({
       const savingRef = useRef(false)
       const saveDraftRef = useRef(null)
 
+      const selection = useRef(0)
+      const cardsById = useMemo(() => new Map(state.cards.map(c => [c.id, c])), [state.cards])
+      const booksById = useMemo(() => new Map(state.worldbooks.map(b => [b.id, b])), [state.worldbooks])
       const readToolsMode = resolveToolsModeClient
 
       const edit = async (preset) => {
+        const token = ++selection.current
         setGreetFor(''); setPreview(null)
         let detail = null
         try { detail = await ensureCardDetail(preset.cardId) } catch (error) { notify(String((error && error.message) || error), 'error') }
+        if (token !== selection.current) return
         const greetings = getGreetingsFromDetail(detail)
         const rawIndex = Number.isInteger(preset.options.greetingIndex) && preset.options.greetingIndex >= 0 ? preset.options.greetingIndex : null
         setDraft({
@@ -1573,7 +1581,7 @@ window.__ModuleLoader__.load({
           if (!current.id && typeof result.presetId === 'string' && result.presetId.length > 0) {
             setDraft((d) => (d.id ? d : { ...d, id: result.presetId }))
           }
-          if (opts.reset === true) { setPreview(null); setDraft(emptyDraft()) }
+          if (opts.reset === true) { selection.current++; setPreview(null); setDraft(emptyDraft()) }
           await reload()
           return result
         } catch (error) {
@@ -1609,7 +1617,7 @@ window.__ModuleLoader__.load({
         try {
           const payload = { ...draft, toolAllowlist: draft.toolsMode === 'allowlist' ? draft.toolAllowlist : [] }
           const result = await call('/preset/preview', payload)
-          setPreview(result)
+          if (draftRef.current === draft) setPreview(result)
         }
         catch (error) { notify(String((error && error.message) || error), 'error') } finally { setPreviewBusy(false) }
       }
@@ -1619,7 +1627,12 @@ window.__ModuleLoader__.load({
         setBusy(true)
         try {
           await call('/preset/delete', { id: preset.id }); notify(`已删除预设「${preset.name}」`)
-          if (draft.id === preset.id) setDraft(emptyDraft()); await reload()
+          if (draftRef.current.id === preset.id) {
+            selection.current++
+            setPreview(null)
+            setDraft(emptyDraft())
+          }
+          await reload()
         } catch (error) { notify(String((error && error.message) || error), 'error') } finally { setBusy(false) }
       }
       const toggleGreetFor = async (preset) => {
@@ -1636,7 +1649,7 @@ window.__ModuleLoader__.load({
         h('div', { key: 'form', className: 'dsh-bard-card', style: { ...S.card, paddingBottom: '72px' } }, [
           h('div', { key: 'h', style: S.between }, [
             h('span', { key: 't', style: { ...S.name, fontSize: '16px' } }, draft.id ? '编辑预设' : '新建预设'),
-            draft.id ? h(Btn, { key: 'c', onClick: () => { setPreview(null); setDraft(emptyDraft()) } }, '新建 / 取消编辑') : null,
+            draft.id ? h(Btn, { key: 'c', onClick: () => { selection.current++; setPreview(null); setDraft(emptyDraft()) } }, '新建 / 取消编辑') : null,
           ]),
 
           h(Section, { key: 'sec-basic', title: '基础设定', defaultOpen: true }, [
@@ -1646,8 +1659,11 @@ window.__ModuleLoader__.load({
               h('div', { key: 'g', style: { ...S.grid, marginBottom: '12px' } }, [
                 h(Field, { key: 'a', label: '预设名称' }, h('input', { style: S.input, value: draft.name, placeholder: '留空则使用角色名', onChange: (e) => set({ name: e.target.value }) })),
                 h(Field, { key: 'b', label: '角色卡' }, h('select', { style: S.select, value: draft.cardId, onChange: async (e) => {
+                  const token = ++selection.current
                   const nextCardId = e.target.value; let dtl = null
                   try { if (nextCardId) dtl = await ensureCardDetail(nextCardId) } catch (error) { notify(String((error && error.message) || error), 'error') }
+                  if (token !== selection.current) return
+                  setPreview(null)
                   const nextGreetings = getGreetingsFromDetail(dtl)
                   setDraft((d) => ({ ...d, cardId: nextCardId, greetingIndex: Number.isInteger(d.greetingIndex) && d.greetingIndex < nextGreetings.length ? d.greetingIndex : null }))
                 } }, [
@@ -1657,7 +1673,7 @@ window.__ModuleLoader__.load({
               ]),
               h(Field, { key: 'persona', label: '绑定人格（阿尔兹海默）' }, [
                 h('div', { key: 'row', style: { ...S.row, alignItems: 'stretch' } }, [
-                  h('select', {
+                  h('select', { key: 'persona',
                     style: { ...S.select, flex: '1 1 auto' },
                     value: draft.personaId,
                     onChange: (e) => set({ personaId: e.target.value })
@@ -1665,7 +1681,7 @@ window.__ModuleLoader__.load({
                     h('option', { key: '', value: '' }, '— 不绑定（普通模式） —'),
                     ...state.personas.map((p) => h('option', { key: p.id, value: p.id }, `${p.name}（第 ${p.generation} 世）`))
                   ]),
-                  h(Btn, {
+                  h(Btn, { key: 'create',
                     onClick: async () => {
                       try {
                         const res = await call('/persona/create', { cardId: draft.cardId, name: draft.name });
@@ -1715,15 +1731,15 @@ window.__ModuleLoader__.load({
               ]),
             ]),
             h('div', { key: 'wb', style: { marginTop: '16px' } }, [
-              h('div', { key: 'l', style: { ...S.label, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [h('span', null, `世界书（${draft.worldbookIds.length} 已选）`), h(Btn, { key: 't', onClick: () => setWbExpanded(!wbExpanded) }, wbExpanded ? '收起列表' : '选择…')]),
-              draft.worldbookIds.length > 0 ? h('div', { key: 's', style: { ...S.muted, marginBottom: '8px' } }, draft.worldbookIds.map((id) => (state.worldbooks.find((b) => b.id === id) || {}).name || id).join('、')) : null,
-              wbExpanded ? (state.worldbooks.length === 0 ? h('div', { key: 'e', style: S.muted }, '还没有世界书。') : h('div', { key: 'g', style: S.grid }, state.worldbooks.map((book) => h('label', { key: book.id, style: S.check }, [h('input', { type: 'checkbox', checked: draft.worldbookIds.includes(book.id), onChange: () => toggle('worldbookIds', book.id) }), h('span', null, `${book.name}（${book.entryCount}）`)])))) : null,
+              h('div', { key: 'l', style: { ...S.label, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [h('span', { key: 'label' }, `世界书（${draft.worldbookIds.length} 已选）`), h(Btn, { key: 't', onClick: () => setWbExpanded(!wbExpanded) }, wbExpanded ? '收起列表' : '选择…')]),
+              draft.worldbookIds.length > 0 ? h('div', { key: 's', style: { ...S.muted, marginBottom: '8px' } }, draft.worldbookIds.map((id) => (booksById.get(id) || {}).name || id).join('、')) : null,
+              wbExpanded ? (state.worldbooks.length === 0 ? h('div', { key: 'e', style: S.muted }, '还没有世界书。') : h('div', { key: 'g', style: S.grid }, state.worldbooks.map((book) => h('label', { key: book.id, style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.worldbookIds.includes(book.id), onChange: () => toggle('worldbookIds', book.id) }), h('span', { key: 'label' }, `${book.name}（${book.entryCount}）`)])))) : null,
             ]),
 
             h('div', { key: 'sk', style: { marginTop: '16px' } }, [
-              h('div', { key: 'l', style: { ...S.label, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [h('span', null, `技能（${draft.skillNames.length} 已选）`), h(Btn, { key: 't', onClick: () => setSkExpanded(!skExpanded) }, skExpanded ? '收起列表' : '选择…')]),
+              h('div', { key: 'l', style: { ...S.label, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [h('span', { key: 'label' }, `技能（${draft.skillNames.length} 已选）`), h(Btn, { key: 't', onClick: () => setSkExpanded(!skExpanded) }, skExpanded ? '收起列表' : '选择…')]),
               draft.skillNames.length > 0 ? h('div', { key: 's', style: { ...S.muted, marginBottom: '8px' } }, draft.skillNames.join('、')) : null,
-              skExpanded ? (state.skills.length === 0 ? h('div', { key: 'e', style: S.muted }, '本机没有可用的 Skill。') : h('div', { key: 'g', style: S.grid }, state.skills.map((skill) => h('label', { key: skill.name, style: S.check, title: skill.description }, [h('input', { type: 'checkbox', checked: draft.skillNames.includes(skill.name), onChange: () => toggle('skillNames', skill.name) }), h('span', null, skill.name)])))) : null,
+              skExpanded ? (state.skills.length === 0 ? h('div', { key: 'e', style: S.muted }, '本机没有可用的 Skill。') : h('div', { key: 'g', style: S.grid }, state.skills.map((skill) => h('label', { key: skill.name, style: S.check, title: skill.description }, [h('input', { key: 'input', type: 'checkbox', checked: draft.skillNames.includes(skill.name), onChange: () => toggle('skillNames', skill.name) }), h('span', { key: 'label' }, skill.name)])))) : null,
             ]),
           ]),
 
@@ -1736,13 +1752,13 @@ window.__ModuleLoader__.load({
               h('div', { key: 'mode', style: { marginBottom: '8px' } }, [
                 h('span', { key: 'l', style: S.label }, '工具模式'),
                 h('div', { key: 'r', style: S.row }, [
-                  h('label', { key: 'all', style: S.check }, [h('input', { type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'all', onChange: () => setDraft((d) => ({ ...d, toolsMode: 'all', blocks: { ...d.blocks, agency: { ...(d.blocks.agency || {}), enabled: true } } })) }), h('span', null, '允许全部')]),
-                  h('label', { key: 'wl', style: S.check }, [h('input', { type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'allowlist', onChange: () => setDraft((d) => ({ ...d, toolsMode: 'allowlist', blocks: { ...d.blocks, agency: { ...(d.blocks.agency || {}), enabled: true } } })) }), h('span', null, '只允许白名单')]),
-                  h('label', { key: 'none', style: S.check }, [h('input', { type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'none', onChange: () => set({ toolsMode: 'none' }) }), h('span', null, '全部禁用')]),
+                  h('label', { key: 'all', style: S.check }, [h('input', { key: 'input', type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'all', onChange: () => setDraft((d) => ({ ...d, toolsMode: 'all', blocks: { ...d.blocks, agency: { ...(d.blocks.agency || {}), enabled: true } } })) }), h('span', { key: 'label' }, '允许全部')]),
+                  h('label', { key: 'wl', style: S.check }, [h('input', { key: 'input', type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'allowlist', onChange: () => setDraft((d) => ({ ...d, toolsMode: 'allowlist', blocks: { ...d.blocks, agency: { ...(d.blocks.agency || {}), enabled: true } } })) }), h('span', { key: 'label' }, '只允许白名单')]),
+                  h('label', { key: 'none', style: S.check }, [h('input', { key: 'input', type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'none', onChange: () => set({ toolsMode: 'none' }) }), h('span', { key: 'label' }, '全部禁用')]),
                 ]),
               ]),
               draft.toolsMode !== 'none' ? h('div', { key: 'opts', style: { paddingLeft: '24px', marginTop: '8px' } }, [
-                h('label', { key: 'ws', style: S.check }, [h('input', { type: 'checkbox', checked: draft.workspaceEnabled !== false, onChange: (e) => set({ workspaceEnabled: e.target.checked }) }), h('span', null, '为每个对话建立专属工作区')]),
+                h('label', { key: 'ws', style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.workspaceEnabled !== false, onChange: (e) => set({ workspaceEnabled: e.target.checked }) }), h('span', { key: 'label' }, '为每个对话建立专属工作区')]),
                 draft.workspaceEnabled !== false ? h('div', { key: 'wsp', style: { marginTop: '8px' } }, [h('span', { key: 'l', style: S.label }, '工作区前缀'), h('input', { key: 'i', style: { ...S.input, maxWidth: '280px' }, value: draft.workspacePrefix, placeholder: 'Bard_World', onChange: (e) => set({ workspacePrefix: e.target.value }) })]) : null,
                 draft.toolsMode === 'allowlist' ? h('details', { key: 'tools-allow', style: { marginTop: '12px' }, open: true }, [
                   h('summary', { key: 's', style: { cursor: 'pointer', fontSize: '12px', color: 'var(--dsw-alias-label-secondary)' } }, `工具白名单（${draft.toolAllowlist.length} / ${availableTools.length} 已选）`),
@@ -1758,19 +1774,19 @@ window.__ModuleLoader__.load({
                         scheduleAutoSave()
                       } }, '反选'),
                     ]),
-                    h('div', { key: 'g', style: { ...S.grid, marginTop: '4px' } }, availableTools.map((name) => h('label', { key: name, style: S.check }, [h('input', { type: 'checkbox', checked: draft.toolAllowlist.includes(name), onChange: () => toggle('toolAllowlist', name) }), h('span', null, name)]))),
+                    h('div', { key: 'g', style: { ...S.grid, marginTop: '4px' } }, availableTools.map((name) => h('label', { key: name, style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.toolAllowlist.includes(name), onChange: () => toggle('toolAllowlist', name) }), h('span', { key: 'label' }, name)]))),
                   ]),
                 ]) : null,
               ]) : null,
             ]),
 
             h('div', { key: 'sections', style: { marginBottom: '16px' } }, [
-              h('label', { key: 't', style: S.check }, [h('input', { type: 'checkbox', checked: draft.keepSectionsEnabled, onChange: (e) => setDraft((d) => ({ ...d, keepSectionsEnabled: e.target.checked, ...(e.target.checked ? { complete: false } : {}) })) }), h('span', { key: 'l', style: { fontWeight: 600 } }, '启用 Section 白名单')]),
+              h('label', { key: 't', style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.keepSectionsEnabled, onChange: (e) => setDraft((d) => ({ ...d, keepSectionsEnabled: e.target.checked, ...(e.target.checked ? { complete: false } : {}) })) }), h('span', { key: 'l', style: { fontWeight: 600 } }, '启用 Section 白名单')]),
               draft.keepSectionsEnabled ? h('div', { key: 'b', style: { paddingLeft: '24px', marginTop: '8px' } }, [
                 (() => {
                   if (availableSections.length === 0) return h('div', { key: 'e', style: S.muted }, '尚未采集到 section 清单。')
                   const groups = splitSections(availableSections, bardRequiredSections, toolSectionPrefix)
-                  const renderRow = (s, checked, disabled, onChange) => h('label', { key: s.name, style: { ...S.check, opacity: disabled ? 0.6 : 1 } }, [h('input', { type: 'checkbox', checked, disabled, onChange: disabled ? undefined : (e) => onChange(e.target.checked) }), h('span', null, ` ${s.name} (${s.chars})`)])
+                  const renderRow = (s, checked, disabled, onChange) => h('label', { key: s.name, style: { ...S.check, opacity: disabled ? 0.6 : 1 } }, [h('input', { key: 'input', type: 'checkbox', checked, disabled, onChange: disabled ? undefined : (e) => onChange(e.target.checked) }), h('span', { key: 'label' }, ` ${s.name} (${s.chars})`)])
                   return [
                     groups.required.length > 0 ? h('div', { key: 'req', style: { marginTop: '6px' } }, [h('div', { key: 'l', style: S.label }, 'Bard 必需'), h('div', { key: 'g', style: S.grid }, groups.required.map((s) => renderRow(s, true, true, () => {})))]) : null,
                     groups.tools.length > 0 ? h('div', { key: 'tool', style: { marginTop: '12px' } }, [h('div', { key: 'l', style: S.label }, '工具相关'), h('div', { key: 'g', style: S.grid }, groups.tools.map((s) => renderRow(s, toolSectionChecked(s.name, draft, toolSectionPrefix), true, () => {})))]) : null,
@@ -1784,10 +1800,10 @@ window.__ModuleLoader__.load({
             h(Field, { key: 'ei', label: '附加作者指令' }, h(AutoResizeTextarea, { style: { ...S.input, minHeight: '80px' }, value: draft.extraInstructions, placeholder: '例如：多用环境描写；不要替玩家决定行动。', onChange: (e) => set({ extraInstructions: e.target.value }) })),
 
             h('div', { key: 'adv', style: { ...S.grid, marginTop: '16px' } }, [
-              h('label', { key: 'c', style: S.check }, [h('input', { type: 'checkbox', checked: draft.complete, onChange: (e) => setDraft((d) => ({ ...d, complete: e.target.checked, ...(e.target.checked ? { keepSectionsEnabled: false, keepSections: [] } : {}) })) }), h('span', { key: 't' }, '完全接管系统提示（complete）')]),
-              h('label', { key: 'r', style: S.check }, [h('input', { type: 'checkbox', checked: draft.includeRuntimeContext, onChange: (e) => set({ includeRuntimeContext: e.target.checked }) }), h('span', { key: 't' }, '注入运行环境信息')]),
-              h('div', { key: 'n1', style: S.row }, [h('span', { style: S.label }, '世界书最多条数'), h('input', { type: 'number', style: { ...S.input, width: '80px' }, value: draft.maxEntries, onChange: (e) => set({ maxEntries: Number(e.target.value) || 12 }) })]),
-              h('div', { key: 'n2', style: S.row }, [h('span', { style: S.label }, '最多字符数'), h('input', { type: 'number', style: { ...S.input, width: '100px' }, value: draft.maxChars, onChange: (e) => set({ maxChars: Number(e.target.value) || 6000 }) })]),
+              h('label', { key: 'c', style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.complete, onChange: (e) => setDraft((d) => ({ ...d, complete: e.target.checked, ...(e.target.checked ? { keepSectionsEnabled: false, keepSections: [] } : {}) })) }), h('span', { key: 't' }, '完全接管系统提示（complete）')]),
+              h('label', { key: 'r', style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.includeRuntimeContext, onChange: (e) => set({ includeRuntimeContext: e.target.checked }) }), h('span', { key: 't' }, '注入运行环境信息')]),
+              h('div', { key: 'n1', style: S.row }, [h('span', { key: 'label', style: S.label }, '世界书最多条数'), h('input', { key: 'input', type: 'number', style: { ...S.input, width: '80px' }, value: draft.maxEntries, onChange: (e) => set({ maxEntries: Number(e.target.value) || 12 }) })]),
+              h('div', { key: 'n2', style: S.row }, [h('span', { key: 'label', style: S.label }, '最多字符数'), h('input', { key: 'input', type: 'number', style: { ...S.input, width: '100px' }, value: draft.maxChars, onChange: (e) => set({ maxChars: Number(e.target.value) || 6000 }) })]),
             ]),
           ]),
 
@@ -1832,7 +1848,7 @@ window.__ModuleLoader__.load({
             ...state.presets.map((preset) => {
               const mode = readToolsMode(preset.options)
               const toolsSummary = mode === 'none' ? '禁用工具' : mode === 'allowlist' ? `白名单 ${Array.isArray(preset.options.toolAllowlist) ? preset.options.toolAllowlist.length : 0} 项` : ''
-              const card = state.cards.find(c => c.id === preset.cardId)
+              const card = cardsById.get(preset.cardId)
               const portrait = card && card.portrait ? card.portrait : null
               
               return h('div', { 
@@ -1909,41 +1925,41 @@ window.__ModuleLoader__.load({
           transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)' 
         } 
       }, [
-        h('svg', { width: 28, height: 28, viewBox: '0 0 24 24', style: { display: 'block' } }, [
+        h('svg', { key: 'moon', width: 28, height: 28, viewBox: '0 0 24 24', style: { display: 'block' } }, [
           h('defs', { key: 'defs' }, [
-            h('radialGradient', { id: 'moon-grad-full', cx: '40%', cy: '40%', r: '60%' }, [
-              h('stop', { offset: '0%', stopColor: '#fef08a' }),
-              h('stop', { offset: '100%', stopColor: '#ca8a04' })
+            h('radialGradient', { key: 'fullGradient', id: 'moon-grad-full', cx: '40%', cy: '40%', r: '60%' }, [
+              h('stop', { key: 'start', offset: '0%', stopColor: '#fef08a' }),
+              h('stop', { key: 'end', offset: '100%', stopColor: '#ca8a04' })
             ]),
-            h('radialGradient', { id: 'moon-grad-crescent', cx: '30%', cy: '30%', r: '70%' }, [
-              h('stop', { offset: '0%', stopColor: '#e4e4e7' }),
-              h('stop', { offset: '100%', stopColor: '#71717a' })
+            h('radialGradient', { key: 'crescentGradient', id: 'moon-grad-crescent', cx: '30%', cy: '30%', r: '70%' }, [
+              h('stop', { key: 'start', offset: '0%', stopColor: '#e4e4e7' }),
+              h('stop', { key: 'end', offset: '100%', stopColor: '#71717a' })
             ]),
-            h('filter', { id: 'moon-glow' }, [
-              h('feGaussianBlur', { stdDeviation: '1.5', result: 'blur' }),
-              h('feComposite', { in: 'SourceGraphic', in2: 'blur', operator: 'over' })
+            h('filter', { key: 'glow', id: 'moon-glow' }, [
+              h('feGaussianBlur', { key: 'blur', stdDeviation: '1.5', result: 'blur' }),
+              h('feComposite', { key: 'composite', in: 'SourceGraphic', in2: 'blur', operator: 'over' })
             ])
           ]),
           isBard
             ? h('g', { key: 'full' }, [
                 // 光晕
-                h('circle', { cx: 12, cy: 12, r: 10, fill: '#fbbf24', opacity: '0.15', filter: 'url(#moon-glow)' }),
+                h('circle', { key: 'halo', cx: 12, cy: 12, r: 10, fill: '#fbbf24', opacity: '0.15', filter: 'url(#moon-glow)' }),
                 // 月亮本体
-                h('circle', { cx: 12, cy: 12, r: 8, fill: 'url(#moon-grad-full)' }),
+                h('circle', { key: 'disc', cx: 12, cy: 12, r: 8, fill: 'url(#moon-grad-full)' }),
                 // 环形山细节
-                h('circle', { cx: 9, cy: 9, r: 1.5, fill: '#a16207', opacity: '0.2' }),
-                h('circle', { cx: 14, cy: 10, r: 2.5, fill: '#a16207', opacity: '0.15' }),
-                h('circle', { cx: 10, cy: 14, r: 1.8, fill: '#a16207', opacity: '0.2' }),
-                h('circle', { cx: 14.5, cy: 14.5, r: 1.2, fill: '#a16207', opacity: '0.25' }),
+                h('circle', { key: 'crater1', cx: 9, cy: 9, r: 1.5, fill: '#a16207', opacity: '0.2' }),
+                h('circle', { key: 'crater2', cx: 14, cy: 10, r: 2.5, fill: '#a16207', opacity: '0.15' }),
+                h('circle', { key: 'crater3', cx: 10, cy: 14, r: 1.8, fill: '#a16207', opacity: '0.2' }),
+                h('circle', { key: 'crater4', cx: 14.5, cy: 14.5, r: 1.2, fill: '#a16207', opacity: '0.25' }),
               ])
             : h('g', { key: 'crescent' }, [
                 // 光晕
-                h('path', { d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z', fill: '#e4e4e7', opacity: '0.1', filter: 'url(#moon-glow)' }),
+                h('path', { key: 'halo', d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z', fill: '#e4e4e7', opacity: '0.1', filter: 'url(#moon-glow)' }),
                 // 弦月本体
-                h('path', { d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z', fill: 'url(#moon-grad-crescent)' }),
+                h('path', { key: 'moon', d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z', fill: 'url(#moon-grad-crescent)' }),
                 // 少许星星点缀
-                h('circle', { cx: 16, cy: 6, r: 0.8, fill: '#fff', opacity: '0.6' }),
-                h('circle', { cx: 19, cy: 9, r: 0.5, fill: '#fff', opacity: '0.4' }),
+                h('circle', { key: 'star1', cx: 16, cy: 6, r: 0.8, fill: '#fff', opacity: '0.6' }),
+                h('circle', { key: 'star2', cx: 19, cy: 9, r: 0.5, fill: '#fff', opacity: '0.4' }),
               ])
         ])
       ])
@@ -1958,10 +1974,22 @@ window.__ModuleLoader__.load({
       const [creatorBook, setCreatorBook] = useState(null)
 
       const notify = useCallback((text, kind) => { setNotice({ text, kind: kind === 'error' ? 'error' : 'info' }) }, [])
+      const request = useRef(0)
       const load = useCallback(async (silent) => {
-        try { const next = await call('/state'); setState(next); setFailure(''); return next }
-        catch (error) { if (!silent) setFailure(String((error && error.message) || error)); return undefined }
-      }, [])
+        const id = ++request.current
+        try {
+          const next = await call('/state')
+          if (id !== request.current) return
+          setState(next)
+          setFailure('')
+          return next
+        } catch (error) {
+          if (id !== request.current) return
+          const message = String(error?.message || error)
+          if (silent) notify('刷新失败：' + message, 'error')
+          else setFailure(message)
+        }
+      }, [notify])
 
       useEffect(() => {
         let live = true
@@ -1987,13 +2015,19 @@ window.__ModuleLoader__.load({
         if (cardDetails[id]) return cardDetails[id]
         if (inflightCardDetails.current.has(id)) return inflightCardDetails.current.get(id)
         const promise = call('/card/detail', { id }).then((result) => {
-          setCardDetails((prev) => ({ ...prev, [id]: result.card })); return result.card
-        }).finally(() => { inflightCardDetails.current.delete(id) })
+          if (inflightCardDetails.current.get(id) === promise) {
+            setCardDetails((prev) => ({ ...prev, [id]: result.card }))
+          }
+          return result.card
+        }).finally(() => {
+          if (inflightCardDetails.current.get(id) === promise) inflightCardDetails.current.delete(id)
+        })
         inflightCardDetails.current.set(id, promise); return promise
       }, [cardDetails])
 
       const invalidateCardDetail = useCallback((id) => {
         if (typeof id !== 'string' || id.length === 0) return
+        inflightCardDetails.current.delete(id)
         setCardDetails((prev) => { if (!prev[id]) return prev; const next = { ...prev }; delete next[id]; return next })
       }, [])
 
@@ -2028,7 +2062,7 @@ window.__ModuleLoader__.load({
         h('div', { key: 'content', style: { position: 'relative', zIndex: 1 } }, [
           // 顶部 Header
           h('div', { key: 'head', style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '16px' } }, [
-            h('div', { key: 'l', className: 'dsh-bard-clickable-title', style: { cursor: 'pointer', userSelect: 'none' }, onClick: () => setView(v => v === 'bard' ? 'alzheimer' : 'bard'), title: view === 'bard' ? '切换到阿尔兹海默' : '回到吟游' }, [
+            h('div', { key: 'l', className: 'dsh-bard-clickable-title', style: { cursor: 'pointer', userSelect: 'none' }, ...rowClickProps(() => setView(v => v === 'bard' ? 'alzheimer' : 'bard')), title: view === 'bard' ? '切换到阿尔兹海默' : '回到吟游' }, [
               h('div', { key: 't', style: { ...S.name, fontSize: '24px', display: 'flex', alignItems: 'center', gap: '10px', letterSpacing: '1px' } }, [
                 view === 'bard' ? '吟游' : '阿尔兹海默',
                 h(MoonIcon, { view, key: 'moon' })
@@ -2037,7 +2071,7 @@ window.__ModuleLoader__.load({
             ]),
             h('div', { key: 'r', style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
               view === 'bard' 
-                ? h('div', { style: { display: 'flex', gap: '8px' } }, [
+                ? h('div', { key: 'counts', style: { display: 'flex', gap: '8px' } }, [
                     h('span', { key: 'cards', style: { fontSize: '12px', background: 'var(--dsw-alias-bg-layer-2)', padding: '4px 10px', borderRadius: '20px', color: 'var(--dsw-alias-label-secondary)' } }, `${counts.cards} 角色卡`),
                     h('span', { key: 'books', style: { fontSize: '12px', background: 'var(--dsw-alias-bg-layer-2)', padding: '4px 10px', borderRadius: '20px', color: 'var(--dsw-alias-label-secondary)' } }, `${counts.worldbooks} 世界书`),
                     h('span', { key: 'skills', style: { fontSize: '12px', background: 'var(--dsw-alias-bg-layer-2)', padding: '4px 10px', borderRadius: '20px', color: 'var(--dsw-alias-label-secondary)' } }, `${counts.skills} 技能`),
@@ -2050,7 +2084,7 @@ window.__ModuleLoader__.load({
             ]),
           ]),
 
-          notice ? h('div', { key: 'n', style: { ...(notice.kind === 'error' ? S.alert : S.ok), display: 'flex', alignItems: 'flex-start', gap: '12px' } }, [
+          notice ? h('div', { key: 'n', role: notice.kind === 'error' ? 'alert' : 'status', style: { ...(notice.kind === 'error' ? S.alert : S.ok), display: 'flex', alignItems: 'flex-start', gap: '12px' } }, [
             h('span', { key: 't', style: { flex: '1 1 auto', minWidth: 0 } }, notice.text),
             h('button', { key: 'x', type: 'button', 'aria-label': '关闭提示', onClick: () => setNotice(null), style: { flex: '0 0 auto', display: 'flex', border: 'none', background: 'transparent', cursor: 'pointer', color: 'inherit', padding: '2px', marginTop: '2px', opacity: 0.7 } }, h(Icon, { name: 'close', size: 11 })),
           ]) : null,
@@ -2058,10 +2092,20 @@ window.__ModuleLoader__.load({
           state.errors && state.errors.length > 0 ? h('div', { key: 'se', style: S.alert }, state.errors.map((line, at) => h('div', { key: at }, line))) : null,
 
           view === 'bard' ? [
-            h('div', { key: 'tabs', className: 'dsh-bard-tabs-wrap', role: 'tablist' }, TABS.map((item) => h('button', {
+            h('div', { key: 'tabs', className: 'dsh-bard-tabs-wrap', role: 'tablist', 'aria-label': '吟游设置' }, TABS.map((item) => h('button', {
               key: item.id, type: 'button', role: 'tab', 'aria-selected': tab === item.id ? 'true' : 'false',
               className: `dsh-bard-tab${tab === item.id ? ' dsh-bard-tab-active' : ''}`,
+              tabIndex: tab === item.id ? 0 : -1,
               onClick: () => setTab(item.id),
+              onKeyDown: (e) => {
+                const i = TABS.indexOf(item)
+                const n = TABS.length
+                const next = { ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n, Home: 0, End: n - 1 }[e.key]
+                if (!Number.isInteger(next)) return
+                e.preventDefault()
+                e.currentTarget.parentElement.children[next].focus()
+                setTab(TABS[next].id)
+              },
             }, item.label))),
 
             tab === 'cards' ? h(CardsTab, { key: 'c', ...common, onExtractBook: (book) => { setCreatorBook(book ? { ...book, __ts: Date.now() } : null); setTab('creator') } })
