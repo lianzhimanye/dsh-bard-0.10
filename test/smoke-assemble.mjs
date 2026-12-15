@@ -301,6 +301,31 @@ function feedUserText(dshSession, text) {
   assert(Array.isArray(lastB && lastB.allow) && lastB.allow.includes('bob'), 'B：A 学到的 known 名单没有污染 B（per-agent 隔离）')
 }
 
+// 日常与濒临告别时都不能把原始细节重新注入角色。
+{
+  const { createPersona, savePersona } = await import('../lib/alzheimer.js')
+  const { getDb } = await import('../lib/db.js')
+  const p = savePersona(createPersona({ self: { identity: '档案名' } }))
+  putTestPreset('plife', { personaId: p.id })
+  composedId = 'bard-plife'
+  const { agent } = createAgent('life')
+  const db = getDb()
+  const insert = db.prepare(`INSERT INTO nodes
+    (id, persona_id, type, text, state, created_at) VALUES (?, ?, 'episodic', ?, ?, ?)`)
+  insert.run('fade', p.id, '2025年冬天，一条蓝围巾。', 'fading', Date.now())
+  insert.run('held', p.id, '仍然记得的约定', 'held', Date.now())
+  const assembly = nativeAssembly()
+  assembly.sections.push({ name: 'pressure', text: 'a'.repeat(245000), order: 101 })
+  runAssemble(agent, assembly)
+  for (const key of ['bard-mem:memory', 'bard-mem:urgent-farewell']) {
+    const content = assembly.sections.find(s => s.name === key)?.text
+    assert(content?.includes('仍然记得的约定'), key + ' 抓住的内容仍然可见')
+    assert(content?.includes('fade') && !content.includes('2025'), key + ' 模糊片段保留编号，隐去日期')
+  }
+  assert(db.prepare('SELECT last_accessed_at FROM nodes WHERE id = ?').get('fade').last_accessed_at === null,
+    '组装提示词不会刷新沉默时间')
+}
+
 const failed = results.filter((r) => !r.ok)
 console.log(`\n${results.length - failed.length}/${results.length} passed`)
 if (failed.length > 0) {

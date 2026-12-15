@@ -258,6 +258,109 @@ window.__ModuleLoader__.load({
 .dsh-bard-scope .dsh-bard-btn {
   transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
 }
+/* 创作与生命档案共享标题栏。使用容器宽度适配 DSH 侧栏。 */
+.dsh-bard-scope {container-type:inline-size; box-sizing:border-box; width:100%; --bard-ink:var(--dsw-alias-label-primary); --bard-sub:var(--dsw-alias-label-secondary); --bard-line:var(--dsw-alias-border-l1)}
+.dsh-bard-scope.dsh-bard-dark {
+  background:#101920; border-radius:18px; color-scheme:dark;
+  --dsw-alias-bg-base:#101920; --dsw-alias-bg-layer-1:#15212a; --dsw-alias-bg-layer-2:#1b2b36;
+  --dsw-alias-label-primary:#f1eee4; --dsw-alias-label-secondary:#a3b5c0;
+  --dsw-alias-border-l1:#30404b; --dsw-alias-border-l2:#43545e; --dsw-alias-brand-primary:#f0cf93;
+}
+.dsh-bard-scope .bd-bar,.dsh-bard-scope .bd-row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dsh-bard-scope .bd-bar {margin:0 0 22px}
+.dsh-bard-scope .bd-brand {display:flex;align-items:center;gap:10px;font:bold 23px/1.4 'Noto Serif CJK SC',Songti SC,serif;letter-spacing:.12em}
+.dsh-bard-scope .bd-brand small {font:11px Georgia,serif;color:var(--bard-sub);letter-spacing:.24em}
+.dsh-bard-scope .bd-switch {display:flex;padding:3px;border-radius:10px;background:var(--dsw-alias-bg-layer-2);gap:3px}
+.dsh-bard-scope .bd-switch button,.bd-life button {border:none;background:none;font:inherit;cursor:pointer;color:var(--bard-sub);padding:7px 14px;border-radius:8px;min-height:34px}
+.dsh-bard-scope .bd-switch button[aria-pressed=true] {background:var(--dsw-alias-bg-base);color:var(--bard-ink);box-shadow:0 1px 4px #0002;font-weight:600}
+.dsh-bard-scope .bd-switch button:hover,.dsh-bard-scope .bd-life button:hover {color:var(--bard-ink);background-color:var(--dsw-alias-bg-layer-2)}
+.dsh-bard-scope :is(button,summary,[tabindex]):focus-visible {outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
+.dsh-bard-scope .bd-life {--gold:#f0cf93;overflow-wrap:anywhere}
+.dsh-bard-scope .bd-life * {box-sizing:border-box}
+.bd-life .bd-sky {isolation:isolate;position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(165deg,#182839 25%,#385965 74%,#cc9c79);padding:30px 32px;min-height:202px;border:1px solid #ffffff14}
+.bd-sky>svg {mask-image:linear-gradient(90deg,transparent,#000 32%);position:absolute;z-index:-2;height:100%;right:0;top:0;width:auto}
+.bd-sky:after {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101f2ff5,#162635d6 33%,transparent 77%)}
+.bd-life .bd-sky h2 {font:600 clamp(26px,5cqw,39px)/1.45 'Noto Serif CJK SC',Songti SC,serif;color:#fff6e2;letter-spacing:.06em;margin:10px 0 5px;max-width:70%}
+.bd-life .bd-kicker {font-size:11px;letter-spacing:.18em;color:var(--gold)}
+.bd-life .bd-sub {font-size:12px;color:var(--bard-sub)}
+.bd-life .bd-sky .bd-sub {color:#d3dfe2}
+.bd-life .bd-stats {display:flex;gap:26px;flex-wrap:wrap;margin-top:23px;color:#d6e0e4;font-size:12px}
+.bd-life .bd-stats b {font:24px Georgia,serif;margin-right:7px;color:#ffedc7}
+.bd-life .bd-nav {display:flex;gap:22px;overflow:auto;border-bottom:1px solid var(--bard-line);margin:10px 0 18px}
+.bd-life .bd-nav button {white-space:nowrap;padding:14px 2px 12px;border-radius:0;border-bottom:2px solid transparent}
+.bd-life .bd-nav button[aria-pressed=true] {border-color:var(--gold);color:var(--gold)}
+.bd-life .bd-nav button:focus-visible {outline-offset:-3px}
+.bd-life select,.bd-life input {font:inherit;color:var(--bard-ink);border:1px solid var(--bard-line);background:var(--dsw-alias-bg-layer-1);border-radius:9px;padding:8px 12px;max-width:100%;min-width:0}
+.bd-life select {max-width:min(100%,320px)}
+.bd-life .bd-filters {display:flex;flex-wrap:wrap;gap:4px}
+.bd-life .bd-filters button {font-size:12px;padding:6px 11px}
+.bd-life .bd-filters button[aria-pressed=true] {color:#ffdeb0;background:#39352f}
+.bd-life .bd-sheet {border-radius:14px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--bard-line);margin-top:16px;overflow:hidden}
+.bd-life .bd-sheet>article+article {border-top:1px solid var(--bard-line)}
+.bd-life .bd-memory {width:100%;display:grid;grid-template-columns:10px minmax(0,1fr) auto 14px;align-items:center;gap:16px;text-align:left;padding:18px 20px;border-radius:0}
+.bd-life .bd-memory:focus-visible {outline-offset:-3px}
+.bd-life .bd-memory i {width:8px;height:8px;border-radius:50%;background:var(--tone);box-shadow:0 0 10px color-mix(in srgb,var(--tone) 40%,transparent)}
+.bd-life .bd-memory strong {display:block;font-family:inherit;font-weight:400;font-size:14px;line-height:1.85;color:var(--bard-ink);white-space:pre-line}
+.bd-life .bd-memory small {display:flex;align-items:center;gap:12px;font-size:12px;flex-wrap:wrap;margin-bottom:4px}
+.bd-life .bd-memory em {color:var(--tone);font-style:normal}
+.bd-life .bd-extra {padding:0 24px 22px 46px;white-space:pre-wrap}
+.bd-life .bd-extra button {color:var(--gold);padding:4px 8px}
+.bd-life .bd-empty {padding:42px 20px;text-align:center;color:var(--bard-sub);border:1px dashed var(--bard-line);border-radius:14px;margin:18px 0}
+.bd-life .bd-entry {padding:21px 24px;line-height:1.9;white-space:pre-wrap}
+.bd-life .bd-entry h3 {font:600 17px/1.6 'Noto Serif CJK SC',serif;margin:0 0 6px;color:#f4e9d5}
+.bd-life .bd-entry blockquote {font:16px/1.9 'Noto Serif CJK SC',serif;margin:14px 0 0;padding:4px 0 4px 18px;border-left:2px solid #c4a675;color:var(--gold)}
+.bd-life .bd-entry p {margin:8px 0 0}
+.bd-life .bd-entry summary,.bd-life .bd-admin summary {cursor:pointer;color:var(--gold)}
+.bd-life .bd-admin {border-top:1px solid var(--bard-line);padding-top:18px;margin-top:28px}
+.bd-life .bd-admin button {color:#ffb4ab;border:1px solid #7e4b48}
+.bd-life button:disabled {cursor:wait;opacity:.6}
+.bd-life .bd-notice {margin:12px 0;padding:10px 14px;border-radius:8px;background:#273b45}
+.bd-life [role=alert] {color:#ffb4ab}
+.bd-life .bd-memory[aria-expanded=true] {background:#20323e;box-shadow:inset 3px 0 var(--tone)}
+.bd-life .bd-inspector {display:none}
+.bd-life .bd-inspector header {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bd-life .bd-inspector button {font-size:19px;line-height:1}
+.bd-life .bd-inspector p {white-space:pre-wrap;line-height:1.9}
+.bd-life .bd-inspector summary {cursor:pointer;color:var(--gold)}
+@container (min-width:780px) {
+  .bd-life .bd-split {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+  .bd-life .bd-split .bd-extra {display:none}
+  .bd-life .bd-split .bd-memory {grid-template-columns:9px minmax(0,1fr) 14px;gap:12px}
+  .bd-life .bd-split .bd-memory svg,.bd-life .bd-split .bd-spark {display:none}
+  .bd-life .bd-inspector {display:block;position:sticky;top:16px;max-height:calc(100vh - 64px);overflow:auto;padding:16px 20px}
+}
+.bd-life .bd-map {display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.bd-life .bd-map svg {display:block;width:100%;max-width:410px;margin:auto}
+.bd-life .bd-map button {display:block;text-align:left;padding-left:0;color:var(--gold)}
+.bd-life .bd-map g:hover circle:last-child {opacity:1}
+.dsh-bard-scope .bd-studio {border-radius:14px;background:linear-gradient(110deg,#f7efe2,#e1e7e4);color:#283f43;position:relative;isolation:isolate;overflow:hidden;padding:21px 24px;margin-bottom:18px}
+.bd-studio svg {mask-image:linear-gradient(90deg,transparent,#000 56%);height:100%;position:absolute;right:0;top:0;z-index:-2;opacity:.84}
+.bd-studio:after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#f7efe2 20%,#f7efe2ba 48%,transparent 80%);z-index:-1}
+.bd-studio h2 {font:600 22px/1.5 'Noto Serif CJK SC',serif;letter-spacing:.1em;margin:0 0 4px;color:inherit}
+.bd-studio p {margin:0;max-width:68%;font-size:12px}
+@container (max-width:560px) {
+  .bd-life .bd-map {grid-template-columns:1fr}
+  .bd-life .bd-map svg {max-width:320px}
+  .bd-studio svg {right:-30px}
+  .bd-studio p {max-width:60%}
+}
+@container (max-width:560px) {
+  .bd-life .bd-memory {gap:10px;padding:14px 12px;grid-template-columns:8px minmax(0,1fr) 12px}
+  .bd-life .bd-memory svg,.bd-life .bd-spark,.dsh-bard-scope .bd-brand small {display:none}
+  .bd-life .bd-extra {padding:0 12px 16px}
+  .bd-life .bd-nav {gap:16px}
+  .bd-life .bd-sky {padding:22px 18px;min-height:180px}
+  .bd-life .bd-sky>svg {right:-54px}
+  .bd-sky:after {background:linear-gradient(90deg,#101f2fe8,transparent),linear-gradient(0deg,#101f2f,transparent 65%)}
+  .bd-life .bd-stats {gap:12px}
+  .bd-life .bd-stats b {font-size:19px;margin-right:4px}
+  .bd-life .bd-entry {padding:16px}
+  .bd-life input[type=search] {width:100%}
+  .dsh-bard-scope .bd-switch button {padding:6px 9px}
+  .dsh-bard-scope .dsh-bard-tabs-wrap {gap:16px}
+}
+@media (prefers-reduced-motion:reduce) {.dsh-bard-scope * {transition:none!important;animation:none!important}}
+
 `
 
     function ensureStyles() {
@@ -296,7 +399,7 @@ window.__ModuleLoader__.load({
       pre: { whiteSpace: 'pre-wrap', wordBreak: 'break-word', background: 'var(--dsw-alias-bg-base)', border: '1px solid var(--dsw-alias-border-l1)', borderRadius: '8px', padding: '12px', fontSize: '13px', maxHeight: '400px', overflow: 'auto', margin: '8px 0 0', fontFamily: 'monospace' },
       alert: { border: '1px solid var(--dsw-alias-state-error-primary)', background: 'rgba(220, 38, 38, 0.05)', color: 'var(--dsw-alias-state-error-primary)', borderRadius: '8px', padding: '10px 14px', fontSize: '13px', wordBreak: 'break-word' },
       ok: { border: '1px solid var(--dsw-alias-state-success-primary)', background: 'rgba(22, 163, 74, 0.05)', color: 'var(--dsw-alias-state-success-primary)', borderRadius: '8px', padding: '10px 14px', fontSize: '13px' },
-      grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '8px' },
+      grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '8px' },
       check: { display: 'flex', gap: '8px', alignItems: 'center', fontSize: '12px', cursor: 'pointer', padding: '4px 0' },
       ellipsis: { flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
       section: { border: '1px solid var(--dsw-alias-border-l1)', borderRadius: '10px', background: 'var(--dsw-alias-bg-layer-1)', marginBottom: '12px', overflow: 'hidden' },
@@ -349,7 +452,7 @@ window.__ModuleLoader__.load({
         setOpenState(!open)
       }
       return h('div', { style: S.section }, [
-        h('div', { key: 'h', className: 'dsh-bard-section-head', style: S.sectionHeader, role: 'button', tabIndex: 0, onClick: toggle, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } } }, [
+        h('div', { key: 'h', className: 'dsh-bard-section-head', style: S.sectionHeader, role: 'button', 'aria-expanded': open, tabIndex: 0, onClick: toggle, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } } }, [
           h('span', { key: 't' }, props.title),
           h(Icon, { key: 'a', name: open ? 'chevronDown' : 'chevronRight', size: 11, style: { color: 'var(--dsw-alias-label-secondary)' } }),
         ]),
@@ -365,7 +468,7 @@ window.__ModuleLoader__.load({
           if (selection && selection.toString().length > 0) return
           onActivate()
         },
-        onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onActivate() } },
+        onKeyDown: (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onActivate() } },
       }
     }
 
@@ -1221,10 +1324,7 @@ window.__ModuleLoader__.load({
     function MemorySparkline(props) {
       const points = Array.isArray(props.points) ? props.points : []
       const state = props.state || 'active'
-      const color = state === 'held' ? '#4d6bfe'
-        : state === 'faded' ? '#9ca3af'
-          : state === 'fading' ? '#f59e0b'
-            : '#16a34a'
+      const color = memoryTones[state]
       const boxW = 64
       const boxH = 22
       const n = points.length
@@ -1232,7 +1332,7 @@ window.__ModuleLoader__.load({
       const xOf = (i) => (n <= 1 ? boxW / 2 : 1 + (i / (n - 1)) * (boxW - 2))
       const yOf = (c) => (boxH - 1) - Math.max(0, Math.min(1, c)) * (boxH - 2)
       const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(p.clarity).toFixed(1)}`).join(' ')
-      return h('svg', { width: boxW, height: boxH, viewBox: `0 0 ${boxW} ${boxH}`, style: { display: 'block' }, 'aria-label': '记忆衰减曲线' }, [
+      return h('svg', { width: boxW, height: boxH, viewBox: `0 0 ${boxW} ${boxH}`, 'aria-label': '记忆衰减曲线' }, [
         h('path', {
           key: 'p', d, fill: 'none', stroke: color, strokeWidth: 1.5,
           strokeLinejoin: 'round', strokeLinecap: 'round',
@@ -1254,10 +1354,7 @@ window.__ModuleLoader__.load({
       const yOf = (c) => pad.t + ih - Math.max(0, Math.min(1, c)) * ih
       const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(p.clarity).toFixed(1)}`).join(' ')
       const state = curve.state || 'active'
-      const color = state === 'held' ? '#4d6bfe'
-        : state === 'faded' ? '#9ca3af'
-          : state === 'fading' ? '#f59e0b'
-            : '#16a34a'
+      const color = memoryTones[state]
       const yTicks = [0, 0.25, 0.5, 0.75, 1]
       const xTickIdx = [0, Math.round((n - 1) / 2), n - 1].filter((v, i, arr) => arr.indexOf(v) === i)
       const labels = { held: '抓住中', fading: '正在模糊', faded: '已模糊', active: '清晰' }
@@ -1276,14 +1373,12 @@ window.__ModuleLoader__.load({
       }, `+${Math.round(points[i].day)}天`))
       return h('div', { style: { marginTop: '10px', padding: '12px', background: 'var(--dsw-alias-bg-layer-2)', borderRadius: '8px' } }, [
         h('div', { key: 'head', style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' } }, [
-          h('span', { key: 't', style: { fontSize: '12px', fontWeight: 600 } }, `未来 ${points[n - 1].day.toFixed(0)} 天清晰度预测`),
+          h('span', { key: 't', style: { fontSize: '12px', fontWeight: 600 } }, `未来 ${points[n - 1].day.toFixed(0)} 天清晰度预测（未重述）`),
           h('span', { key: 'm', style: { fontSize: '11px', color: 'var(--dsw-alias-label-secondary)' } },
             `当前 ${((curve.currentClarity || 0) * 100).toFixed(0)}% · ${labels[state] || state} · 讲过 ${curve.restateCount || 0} 次`),
         ]),
         h('svg', { key: 'svg', width: '100%', viewBox: `0 0 ${boxW} ${boxH}`, style: { display: 'block', maxWidth: `${boxW}px` } }, [
           ...gridLines,
-          h('line', { key: 'th-fading', x1: pad.l, x2: pad.l + iw, y1: yOf(0.6), y2: yOf(0.6), stroke: '#f59e0b', strokeWidth: 1, strokeDasharray: '4 3', opacity: 0.55 }),
-          h('line', { key: 'th-faded', x1: pad.l, x2: pad.l + iw, y1: yOf(0.25), y2: yOf(0.25), stroke: '#9ca3af', strokeWidth: 1, strokeDasharray: '4 3', opacity: 0.55 }),
           ...yLabels,
           ...xLabels,
           h('path', { key: 'curve', d, fill: 'none', stroke: color, strokeWidth: 2, strokeLinejoin: 'round', strokeLinecap: 'round' }),
@@ -1294,123 +1389,259 @@ window.__ModuleLoader__.load({
       ])
     }
 
-    function PersonaDetail(props) {
-      const { persona, notify, reload } = props
-      const [openSection, setOpenSection] = useState('mem')
+    const memoryTones = { held: '#efcd8b', active: '#90d4c4', fading: '#acbce4', faded: '#a6a7b3' }
+    const memoryLabels = { held: '抓住', active: '清晰', fading: '渐淡', faded: '余感' }
+    const dateOf = value => value && Number.isFinite(Date.parse(value))
+      ? new Date(value).toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }) : ''
+
+    // 月下山湖。固定星位，不在每次输入时随机重绘。
+    const MoonLake = React.memo(function MoonLake() {
+      return h('svg', { viewBox: '0 0 810 220', 'aria-hidden': true },
+        Array.from({ length: 85 }, (_, i) => h('circle', {
+          key: i, cx: (i * 157) % 810, cy: (i * i * 73) % 125, r: i % 7 === 0 ? 1.2 : 0.65,
+          fill: '#ffedc4', opacity: 0.22 + i % 5 * 0.15,
+        })),
+        [106, 80, 59, 46, 38, 33].map((r, i) => h('circle', {
+          key: 'glow' + r, cx: 656, cy: 84, r, fill: '#ffe3ab', opacity: i === 5 ? 1 : 0.04,
+        })),
+        h('path', { d: 'M0 147L320 82 380 112 428 96 485 130 543 107 578 120 605 113 680 145 758 95 810 120V160H0Z', fill: '#506878' }),
+        h('path', { d: 'M0 158L352 105 411 121 451 104 487 123 530 134 555 128 634 158 717 134 739 125 768 117 810 89V163H0Z', fill: '#344d60' }),
+        h('path', { d: 'M0 155L340 87 392 119 431 125 473 141 511 144 552 155 576 157 601 163H0ZM810 113L772 130 739 145 706 153 689 163H810Z', fill: '#1d3547' }),
+        h('path', { d: 'M0 163H810V220H0Z', fill: '#1c3447', opacity: 0.83 }),
+        Array.from({ length: 34 }, (_, i) => h('path', {
+          key: 'lake' + i, d: `M${644 + Math.sin(i * 11) * (8 + i / 2)} ${164 + i * 1.65}h${8 + i * 17 % 27}`,
+          stroke: '#ffe5ac', opacity: 0.7 - i * 0.018, strokeWidth: i % 3 ? 0.7 : 1.3,
+        })),
+        h('path', { d: 'M810 162L787 165 755 167 729 175 762 181 715 190 700 204 654 220H810ZM0 155L455 160 546 176 484 183 540 189 621 220H0Z', fill: '#122737' }),
+        h('path', { d: 'M520 67q7 -1 10 4q1 -7 10 -9M548 55q5 0 7 3q1 -5 7 -6', fill: 'none', stroke: '#f1dfbc', opacity: 0.8 }))
+    })
+
+    function LifeJournal({ id }) {
+      const [journal, setJournal] = useState(null)
+      const [note, setNote] = useState(null)
+      const [retry, setRetry] = useState(0)
+      const pending = useRef(0)
+      useEffect(() => {
+        let live = true
+        setJournal(null)
+        call('/memory/journal', { id }).then(data => { if (live) setJournal(data) })
+          .catch(err => { if (live) setJournal({ error: err.message }) })
+        return () => { live = false; pending.current++ }
+      }, [id, retry])
+
+      const read = async name => {
+        const token = ++pending.current
+        if (note?.name === name) return setNote(null)
+        setNote({ name, text: '正在展开…' })
+        try {
+          const data = await call('/memory/journal', { id, name })
+          if (token === pending.current) setNote({ name, text: data.note.text })
+        } catch (error) {
+          if (token === pending.current) setNote({ name, error: error.message })
+        }
+      }
+      if (!journal) return h('p', { role: 'status' }, '正在整理手记…')
+      if (journal.error) return h('p', { role: 'alert' }, journal.error,
+        h('button', { type: 'button', onClick: () => setRetry(v => v + 1) }, '重试'))
+      return h('div', null,
+        h('h3', null, '纸条 · ' + journal.notes.length),
+        journal.notes.length ? h('div', { className: 'bd-sheet' }, journal.notes.map(n =>
+          h('article', { key: n.name, className: 'bd-entry' },
+            h('div', { className: 'bd-row' },
+              h('button', { type: 'button', 'aria-expanded': note?.name === n.name, onClick: () => read(n.name) }, n.name, note?.name === n.name ? '  −' : '  ＋'),
+              h('span', { className: 'bd-sub' }, n.writtenAt, ' · ', n.chars, ' 字')),
+            note?.name === n.name && h('p', { role: note.error ? 'alert' : 'status' }, note.error || note.text))))
+          : h('p', { className: 'bd-empty' }, '还没有留下纸条。'),
+        h('h3', null, '最近的梦'),
+        journal.dreams.length ? h('div', { className: 'bd-sheet' }, journal.dreams.map(d =>
+          h('article', { key: d.id, className: 'bd-entry' },
+            h('time', { className: 'bd-sub' }, dateOf(d.at)), h('blockquote', null, d.text))))
+          : h('p', { className: 'bd-empty' }, '睡眠中浮现的梦境会留在这里。'))
+    }
+
+    // 图上每一个点都来自实际节点。按时间顺序布局，切换焦点时位置不变。
+    function MemoryMap({ memories, edges, onInspect }) {
+      const [focus, setFocus] = useState('')
+      if (!memories.length) return h('div', { className: 'bd-empty' }, '写下第一段回忆后，记忆图谱会在这里展开。')
+      const slots = memories.map((m, i) => {
+        const angle = i * 2.399963
+        const radius = 128 * Math.sqrt(i / Math.max(1, memories.length - 1))
+        return { ...m, x: 160 + radius * Math.cos(angle), y: 160 + radius * Math.sin(angle) }
+      })
+      const byId = new Map(slots.map(m => [m.id, m]))
+      const current = byId.get(focus) || slots[0]
+      const links = edges.filter(e => e.source === current.id || e.target === current.id)
+      const neighbors = new Set(links.flatMap(e => [e.source, e.target]))
+      return h('div', { className: 'bd-sheet bd-map' },
+        h('svg', { viewBox: '0 0 320 320', 'aria-label': '记忆关联图' },
+          [50, 92, 140].map(r => h('circle', { key: r, cx: 160, cy: 160, r, fill: 'none', stroke: '#364554', strokeDasharray: '2 4' })),
+          edges.map(e => {
+            const a = byId.get(e.source)
+            const b = byId.get(e.target)
+            if (!a || !b) return null
+            return h('line', { key: e.id, x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+              stroke: links.includes(e) ? '#eac888' : '#526575', strokeDasharray: e.kind === 'causal' ? undefined : '4 3' })
+          }),
+          slots.map((m, i) => h('g', { key: m.id, transform: `translate(${m.x} ${m.y})`,
+            ...rowClickProps(() => setFocus(m.id)), 'aria-pressed': current.id === m.id,
+            'aria-label': `回忆 ${i + 1}，${m.perceived.slice(0, 30)}`, style: { cursor: 'pointer' } },
+            h('circle', { r: 15, fill: 'transparent', stroke: current.id === m.id ? '#efcd8b' : 'none' }),
+            h('circle', { r: 4 + m.clarity * 4, fill: memoryTones[m.state],
+              opacity: current.id === m.id || neighbors.has(m.id) ? 1 : 0.55 })))),
+        h('div', { className: 'bd-entry' },
+          h('div', { className: 'bd-kicker' }, '记忆图谱　/　', dateOf(current.createdAt)),
+          h('p', null, current.perceived),
+          h('button', { type: 'button', onClick: () => onInspect(current.id) }, '展开回忆 →'),
+          h('p', { className: 'bd-sub' }, links.length ? '实线表示因果，虚线表示语义相近' : '这段记忆还没有与其他记忆相连。'),
+          links.map(e => {
+            const other = byId.get(e.source === current.id ? e.target : e.source)
+            return other && h('button', { key: e.id, type: 'button', onClick: () => setFocus(other.id) },
+              e.kind === 'causal' ? (e.source === current.id ? '后来 · ' : '前因 · ') : '相似 · ', other.perceived.slice(0, 30))
+          })))
+    }
+
+    function PersonaDetail({ persona, notify, reload, onChange, version }) {
+      const [section, setSection] = useState('回忆')
+      const [filter, setFilter] = useState('all')
+      const [query, setQuery] = useState('')
+      const [open, setOpen] = useState('')
+      const jump = useRef(false)
+      const expandedRow = useRef(null)
+      useEffect(() => {
+        if (jump.current && expandedRow.current) {
+          expandedRow.current.focus()
+          jump.current = false
+        }
+      }, [open, section])
       const [curves, setCurves] = useState(null)
-      const [openCurve, setOpenCurve] = useState('')
-      const memories = Array.isArray(persona.memories) ? persona.memories : []
-      const impressions = Array.isArray(persona.impressions) ? persona.impressions : []
-      const active = memories.filter((m) => m.state === 'active' || m.state === 'held')
-      const fading = memories.filter((m) => m.state === 'fading' || m.state === 'faded')
-      const ratio = typeof persona.anchoredRatio === 'number' ? persona.anchoredRatio : 1
+      const [attempt, setAttempt] = useState(0)
+      const [busy, setBusy] = useState(false)
+      const { memories, chapters, impressions } = persona
+      const history = (persona.history || []).filter(item => item?.source !== 'card')
+      const counts = { all: memories.length, active: 0, held: 0, fading: 0, faded: 0 }
+      for (const m of memories) counts[m.state]++
+      const visible = memories.filter(m => (filter === 'all' || filter === m.state) &&
+        [m.perceived, m.scene, m.timeAnchor].some(value => (value || '').toLowerCase().includes(query.trim().toLowerCase()))).reverse()
 
       useEffect(() => {
         let live = true
         setCurves(null)
-        setOpenCurve('')
+        if (!memories.length) return
         call('/memory/curves', { id: persona.id, days: 30, points: 30 })
-          .then((res) => { if (live) setCurves(Array.isArray(res.curves) ? res.curves : []) })
-          .catch(() => { if (live) setCurves([]) })
+          .then(data => { if (live) setCurves({ byId: new Map(data.curves.map(c => [c.id, c])) }) })
+          .catch(err => { if (live) setCurves({ error: err.message }) })
         return () => { live = false }
-      }, [persona.id])
+      }, [persona.id, memories, attempt])
 
-      const curveById = useMemo(() => {
-        const map = new Map()
-        for (const c of curves || []) {
-          if (c && typeof c.id === 'string') map.set(c.id, c)
-        }
-        return map
-      }, [curves])
-
-      return h('div', { key: 'detail', style: S.list }, [
-        h('div', { key: 'stat', className: 'dsh-bard-card', style: S.card }, [
-          h('div', { key: 'head', style: S.between }, [
-            h('div', { key: 't', style: S.name }, `${persona.name || persona.id}`),
-            h(Btn, { 
-              variant: 'danger', 
-              onClick: async () => {
-                if (!window.confirm(`彻底遗忘「${persona.name || persona.id}」？\n\n记忆、叙事和人格将被永久删除。这是不可逆的。`)) return
-                try {
-                  const res = await call('/persona/delete', { id: persona.id, force: true })
-                  if (res.ok) {
-                    notify('已遗忘。')
-                    reload()
-                  } else {
-                    notify(res.error || '遗忘失败', 'error')
-                  }
-                } catch (e) { notify(String(e.message), 'error') }
-              } 
-            }, '遗忘')
-          ]),
-          h('div', { key: 'm', style: { ...S.muted, marginTop: '6px' } }, [
-            `第 ${persona.generation} 世`,
-            `${active.length} 条清晰`,
-            `${fading.length} 条模糊`,
-            `${impressions.length} 条印象`,
-            `带锚比例 ${(ratio * 100).toFixed(0)}%`,
-          ].join(' · ')),
-          h('div', { key: 'drift', style: { ...S.muted, marginTop: '4px', fontSize: '11px' } }, [
-            persona.driftState
-              ? (persona.driftState.remaining > 0
-                  ? `异样感冷却中（还剩 ${persona.driftState.remaining} 轮）`
-                  : persona.driftState.level > 0
-                    ? `异样感曾触发过 ${persona.driftState.level} 次`
-                    : '还没有触发过异样感')
-              : '还没有触发过异样感'
-          ]),
-          h('div', { key: 'id', style: { ...S.muted, fontFamily: 'monospace', marginTop: '4px' } }, persona.id),
-        ]),
-
-        h(Section, { key: 'mem', title: `记忆（${memories.length}）`, open: openSection === 'mem', onToggle: (v) => setOpenSection(v ? 'mem' : '') }, [
-          memories.length === 0 ? h('div', { key: 'e', style: S.muted }, '她还没有写下任何记忆。')
-            : h('div', { key: 'list', style: S.list }, memories.slice().reverse().map((m) => {
-              const curve = curveById.get(m.id)
-              const expanded = openCurve === m.id
-              const metaLine = [
-                m.state === 'held' ? '抓住' : m.state === 'fading' ? '正在模糊' : m.state === 'faded' ? '已模糊' : '清晰',
-                `清晰度 ${(m.clarity * 100).toFixed(0)}%`,
-                `讲过 ${m.restateCount || 0} 次`,
-                m.scene ? `场景：${m.scene}` : '',
-              ].filter(Boolean).join(' · ')
-              return h('div', { key: m.id, style: { ...S.item, flexDirection: 'column', alignItems: 'stretch' } }, [
-                h('div', { key: 'row', style: { display: 'flex', gap: '12px', alignItems: 'flex-start' } }, [
-                  h('div', { key: 'm', style: S.grow }, [
-                    h('div', { key: 't', style: { ...S.prose, fontSize: '13px' } }, m.text),
-                    h('div', { key: 's', style: { ...S.muted, marginTop: '4px' } }, metaLine),
-                  ]),
-                  curve ? h('div', {
-                    key: 'spark',
-                    role: 'button',
-                    tabIndex: 0,
-                    title: expanded ? '收起曲线' : '查看衰减曲线',
-                    style: { flex: '0 0 auto', cursor: 'pointer', padding: '2px', borderRadius: '4px', outline: expanded ? '1px solid var(--dsw-alias-brand-primary)' : 'none', outlineOffset: '2px' },
-                    onClick: () => setOpenCurve(expanded ? '' : m.id),
-                    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenCurve(expanded ? '' : m.id) } },
-                  }, h(MemorySparkline, { points: curve.points, state: m.state })) : null,
-                ]),
-                expanded && curve ? h(MemoryCurveChart, { key: 'chart', curve }) : null,
-              ])
-            })),
-        ]),
-
-        impressions.length > 0 ? h(Section, { key: 'imp', title: `印象（${impressions.length}）`, open: openSection === 'imp', onToggle: (v) => setOpenSection(v ? 'imp' : '') }, [
-          h('div', { key: 'list', style: S.list }, impressions.map((imp) => h('div', { key: imp.id, style: S.item }, [
-            h('div', { key: 'm', style: S.grow }, [
-              h('div', { key: 't', style: { ...S.prose, fontSize: '13px', opacity: 0.7 } }, imp.text),
-              h('div', { key: 's', style: { ...S.muted, marginTop: '4px' } }, `${imp.count} 条记忆的轮廓`),
-            ]),
-          ]))),
-        ]) : null,
-
-        h(Section, { key: 'nar', title: '叙事弧', open: openSection === 'nar', onToggle: (v) => setOpenSection(v ? 'nar' : '') }, [
-          (persona.chapters || []).map((ch, i) => h('div', { key: i, style: { marginBottom: '12px' } }, [
-            h('div', { key: 'h', style: { ...S.label } }, `第 ${ch.generation} 世${ch.endedAt ? '（已结束）' : '（此刻）'}`),
-            ch.summary ? h('div', { key: 's', style: S.prose }, ch.summary) : h('div', { key: 'e', style: S.muted }, '还没有写下这一世的总结。'),
-            ch.farewell ? h('div', { key: 'f', style: { ...S.quote, marginTop: '8px' } }, ch.farewell) : null,
-          ])),
-        ]),
-      ])
+      async function remove() {
+        if (!window.confirm('确定删除「' + persona.name + '」的人格档案和回滚快照？此操作无法撤销。数据库记录、纸条和沉积文件会保留在磁盘上。')) return
+        setBusy(true)
+        try {
+          await call('/persona/delete', { id: persona.id })
+          notify('已删除人格档案。')
+          await Promise.all([reload(), onChange()])
+        } catch (e) { notify(e.message, 'error') } finally { setBusy(false) }
+      }
+      const selected = visible.find(m => m.id === open)
+      function details(m) {
+        const curve = curves?.byId?.get(m.id)
+        return h(React.Fragment, null,
+          h('div', { className: 'bd-sub' }, [m.scene, m.timeAnchor, m.causalAnchor && '有关联的前因'].filter(Boolean).join(' · ')),
+          curve ? h(MemoryCurveChart, { curve }) : !curves ? '正在计算…' : null,
+          h('details', { key: m.id, style: { marginTop: 12 } }, h('summary', null, '查看存档原文'), h('p', null, m.text)))
+      }
+      function memoryRow(m) {
+        const curve = curves?.byId?.get(m.id)
+        const expanded = open === m.id
+        return h('article', { key: m.id, style: { '--tone': memoryTones[m.state] } },
+          h('button', { type: 'button', className: 'bd-memory', ref: expanded ? expandedRow : null, 'aria-expanded': expanded,
+            onClick: () => setOpen(expanded ? '' : m.id) },
+            h('i', { 'aria-hidden': true }),
+            h('span', null,
+              h('small', null, h('em', null, m.voluntary ? '已放手 · ' + memoryLabels[m.state] : memoryLabels[m.state]),
+                dateOf(m.createdAt), m.restateCount > 0 ? ' · 讲过 ' + m.restateCount + ' 次' : ''),
+              h('strong', null, m.perceived)),
+            curve ? h(MemorySparkline, { points: curve.points, state: m.state }) : h('span', { className: 'bd-spark' }),
+            h('span', { 'aria-hidden': true }, expanded ? '−' : '＋')),
+          expanded && h('div', { className: 'bd-extra' }, details(m)))
+      }
+      function panel() {
+        if (section === '图谱') return h(MemoryMap, { memories, edges: persona.edges || [], onInspect: id => {
+          setQuery('')
+          setFilter('all')
+          jump.current = true
+          setOpen(id)
+          setSection('回忆')
+        } })
+        if (section === '手记与梦') return h(LifeJournal, { key: version, id: persona.id })
+        if (section === '世代') return h('div', { className: 'bd-sheet' }, chapters.slice().reverse().map(ch =>
+          h('article', { key: ch.generation, className: 'bd-entry' },
+            h('h3', null, '第 ', ch.generation, ' 世', ch.interrupted ? ' · 未竟的告别' : !ch.endedAt ? ' · 此刻' : ''),
+            h('div', { className: 'bd-sub' }, dateOf(ch.bornAt), ' — ', dateOf(ch.endedAt) || '至今',
+              ch.carriedCount != null && `　传承 ${ch.carriedCount} 条 · 抓住 ${ch.heldCount} 条`),
+            h('p', null, ch.summary || (ch.endedAt ? '这一世没有留下总结。' : '这一世仍在书写。')),
+            ch.farewell && h('blockquote', null, ch.farewell))))
+        if (section === '人格变化') return history.length || impressions.length
+          ? h('div', { className: 'bd-sheet' },
+            history.slice().reverse().map((item, i) => h('article', { key: i, className: 'bd-entry' },
+              h('div', { className: 'bd-sub' }, dateOf(item.at), item.source === 'migration' ? ' · 前世余音' : ' · 自我修订', item.field && ' · ' + ({ identity: '身份', description: '描述', personality: '性格' }[item.field] || item.field)),
+              h('p', null, [item.text, item.description, item.personality].filter(Boolean).join('\n')))),
+            impressions.map(imp => h('article', { key: imp.id, className: 'bd-entry' }, h('h3', null, '印象'), imp.text)))
+          : h('div', { className: 'bd-empty' }, '她还没有改写过对自己的描述。')
+        return h('div', null,
+          h('div', { className: 'bd-row' },
+            h('div', { className: 'bd-filters', role: 'group', 'aria-label': '按记忆状态筛选' },
+              Object.entries({ all: '全部', ...memoryLabels }).map(([key, label]) =>
+                h('button', { key, type: 'button', 'aria-pressed': key === filter, onClick: () => { setFilter(key); setOpen('') } }, label, ' ', counts[key]))),
+            h('input', { type: 'search', placeholder: '搜索片段或场景', 'aria-label': '搜索片段或场景', value: query, onChange: e => {
+              setQuery(e.target.value)
+              setOpen('')
+            } })),
+          curves?.error && h('div', { role: 'alert' }, '曲线加载失败 · ', curves.error,
+            h('button', { type: 'button', onClick: () => setAttempt(v => v + 1) }, '重试')),
+          visible.length ? h('div', { className: selected ? 'bd-split' : '', onKeyDown: e => {
+            if (e.key === 'Escape' && selected) {
+              expandedRow.current?.focus()
+              setOpen('')
+            }
+          } },
+            h('div', { className: 'bd-sheet' }, visible.map(memoryRow)),
+            selected && h('aside', { className: 'bd-sheet bd-inspector', key: selected.id, 'aria-label': '回忆详情' },
+              h('header', null, h('span', { className: 'bd-kicker' }, memoryLabels[selected.state], '　/　', dateOf(selected.createdAt)),
+                h('button', { type: 'button', 'aria-label': '关闭详情', onClick: () => {
+                  expandedRow.current?.focus()
+                  setOpen('')
+                } }, '×')),
+              h('p', null, selected.perceived), details(selected)))
+            : h('div', { className: 'bd-empty' }, memories.length ? '没有符合条件的回忆。' : '当她第一次记住一件事，它会出现在这里。'))
+      }
+      return h('div', null,
+        h('header', { className: 'bd-sky' }, h(MoonLake),
+          h('div', { className: 'bd-kicker' }, '生命档案　/　', '第 ', persona.generation, ' 世'),
+          h('h2', null, persona.name),
+          h('div', { className: 'bd-sub' }, '此世始于 ', dateOf(chapters.at(-1)?.bornAt) || '未知日期'),
+          h('div', { className: 'bd-stats' },
+            h('span', null, h('b', null, memories.length), '段回忆'),
+            h('span', null, h('b', null, counts.held), '条珍藏'),
+            h('span', null, h('b', null, counts.fading + counts.faded), '条模糊'))),
+        h('div', { className: 'bd-nav', role: 'group', 'aria-label': '档案章节', onKeyDown: e => {
+          const buttons = [...e.currentTarget.children]
+          const at = buttons.indexOf(e.target)
+          const n = buttons.length
+          const next = { ArrowLeft: (at + n - 1) % n, ArrowRight: (at + 1) % n, Home: 0, End: n - 1 }[e.key]
+          if (!Number.isInteger(next)) return
+          e.preventDefault()
+          buttons[next].focus()
+          buttons[next].click()
+        } },
+          ['回忆', '图谱', '世代', '人格变化', '手记与梦'].map(name =>
+            h('button', { key: name, type: 'button', 'aria-pressed': name === section, onClick: () => setSection(name) }, name))),
+        panel(),
+        h('details', { className: 'bd-admin' },
+          h('summary', { className: 'bd-sub' }, '档案信息与管理'),
+          h('p', { className: 'bd-sub' }, persona.id, ' · 带锚比例 ', memories.length ? Math.round(persona.anchoredRatio * 100) + '%' : '—',
+            ' · 异样感冷却剩余 ', persona.driftState?.remaining || 0, ' 轮'),
+          h('button', { type: 'button', disabled: busy, onClick: remove }, '删除人格档案')))
     }
 
     function AlzheimerContent(props) {
@@ -1418,14 +1649,19 @@ window.__ModuleLoader__.load({
       const [failure, setFailure] = useState('')
       const [notice, setNotice] = useState(null)
       const [selectedId, setSelectedId] = useState('')
+      const [version, setVersion] = useState(0)
 
       const notify = useCallback((text, kind) => { setNotice({ text, kind: kind === 'error' ? 'error' : 'info' }) }, [])
+      const request = useRef(0)
       const load = useCallback(async () => {
+        const id = ++request.current
         try {
           const next = await call('/memory/state')
+          if (id !== request.current) return
           setState(next)
+          setVersion(id)
           setFailure('')
-        } catch (error) { setFailure(String((error && error.message) || error)) }
+        } catch (error) { if (id === request.current) setFailure(String((error && error.message) || error)) }
       }, [])
 
       useEffect(() => { load() }, [load])
@@ -1447,7 +1683,7 @@ window.__ModuleLoader__.load({
       const selected = personas.find((p) => p.id === effectiveId)
 
       return [
-        notice ? h('div', { key: 'n', style: notice.kind === 'error' ? S.alert : S.ok }, notice.text) : null,
+        notice ? h('div', { key: 'n', role: notice.kind === 'error' ? 'alert' : 'status', style: notice.kind === 'error' ? S.alert : S.ok }, notice.text) : null,
 
         personas.length === 0
           ? h('div', { key: 'empty', className: 'dsh-bard-card', style: { ...S.card, textAlign: 'center', padding: '80px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' } }, [
@@ -1461,18 +1697,18 @@ window.__ModuleLoader__.load({
             }, '去「吟游」预设页新建')
           ])
           : h('div', { key: 'body', style: S.list }, [
-            h('div', { key: 'sel', style: { ...S.row, marginBottom: '8px' } }, [
-              h('span', { key: 'l', style: S.label }, '选择人格'),
-              h('div', { style: { display: 'flex', gap: '8px', flex: 1, maxWidth: '400px' } }, [
-                h('select', {
-                  key: 's', style: { ...S.select, flex: 1 },
-                  value: effectiveId,
-                  onChange: (e) => setSelectedId(e.target.value),
-                }, personas.map((p) => h('option', { key: p.id, value: p.id }, `${p.name || p.id} · 第 ${p.generation} 世`))),
-                h(Btn, { onClick: goToPresets }, '+ 新建人格'),
-              ])
+            h('div', { key: 'sel', className: 'bd-row' }, [
+              h('select', {
+                key: 's', 'aria-label': '选择人格', value: effectiveId,
+                onChange: e => setSelectedId(e.target.value),
+              }, personas.map(p => h('option', { key: p.id, value: p.id }, p.name + ' · 第 ' + p.generation + ' 世'))),
+              h('div', { key: 'actions' },
+                state.debugMode && h('button', { type: 'button', onClick: () => window.open('http://127.0.0.1:3758', '_blank', 'noopener') }, '时间加速'),
+                h('button', { type: 'button', onClick: load }, '刷新'),
+                h('button', { type: 'button', onClick: goToPresets }, '管理预设')),
             ]),
-            selected ? h(PersonaDetail, { key: selected.id, persona: selected, notify, reload: load }) : null,
+
+            selected ? h(PersonaDetail, { key: selected.id, version, persona: selected, notify, reload: load, onChange: props.onChange }) : null,
           ]),
       ]
     }
@@ -1503,6 +1739,14 @@ window.__ModuleLoader__.load({
 
       const [draft, setDraft] = useState(emptyDraft)
       const [busy, setBusy] = useState(false)
+      const [creating, setCreating] = useState(false)
+      // 生命档案允许删除尚未绑定预设的人格，返回时清理草稿中的失效引用。
+      useEffect(() => {
+        if (draft.personaId && !state.personas.some(p => p.id === draft.personaId)) {
+          setDraft(current => ({ ...current, personaId: '' }))
+          setPreview(null)
+        }
+      }, [state.personas])
       const [greetFor, setGreetFor] = useState('')
       const [preview, setPreview] = useState(null)
       const [previewBusy, setPreviewBusy] = useState(false)
@@ -1516,12 +1760,17 @@ window.__ModuleLoader__.load({
       const savingRef = useRef(false)
       const saveDraftRef = useRef(null)
 
+      const selection = useRef(0)
+      const cardsById = useMemo(() => new Map(state.cards.map(c => [c.id, c])), [state.cards])
+      const booksById = useMemo(() => new Map(state.worldbooks.map(b => [b.id, b])), [state.worldbooks])
       const readToolsMode = resolveToolsModeClient
 
       const edit = async (preset) => {
+        const token = ++selection.current
         setGreetFor(''); setPreview(null)
         let detail = null
         try { detail = await ensureCardDetail(preset.cardId) } catch (error) { notify(String((error && error.message) || error), 'error') }
+        if (token !== selection.current) return
         const greetings = getGreetingsFromDetail(detail)
         const rawIndex = Number.isInteger(preset.options.greetingIndex) && preset.options.greetingIndex >= 0 ? preset.options.greetingIndex : null
         setDraft({
@@ -1573,7 +1822,7 @@ window.__ModuleLoader__.load({
           if (!current.id && typeof result.presetId === 'string' && result.presetId.length > 0) {
             setDraft((d) => (d.id ? d : { ...d, id: result.presetId }))
           }
-          if (opts.reset === true) { setPreview(null); setDraft(emptyDraft()) }
+          if (opts.reset === true) { selection.current++; setPreview(null); setDraft(emptyDraft()) }
           await reload()
           return result
         } catch (error) {
@@ -1609,7 +1858,7 @@ window.__ModuleLoader__.load({
         try {
           const payload = { ...draft, toolAllowlist: draft.toolsMode === 'allowlist' ? draft.toolAllowlist : [] }
           const result = await call('/preset/preview', payload)
-          setPreview(result)
+          if (draftRef.current === draft) setPreview(result)
         }
         catch (error) { notify(String((error && error.message) || error), 'error') } finally { setPreviewBusy(false) }
       }
@@ -1619,7 +1868,12 @@ window.__ModuleLoader__.load({
         setBusy(true)
         try {
           await call('/preset/delete', { id: preset.id }); notify(`已删除预设「${preset.name}」`)
-          if (draft.id === preset.id) setDraft(emptyDraft()); await reload()
+          if (draftRef.current.id === preset.id) {
+            selection.current++
+            setPreview(null)
+            setDraft(emptyDraft())
+          }
+          await reload()
         } catch (error) { notify(String((error && error.message) || error), 'error') } finally { setBusy(false) }
       }
       const toggleGreetFor = async (preset) => {
@@ -1636,7 +1890,7 @@ window.__ModuleLoader__.load({
         h('div', { key: 'form', className: 'dsh-bard-card', style: { ...S.card, paddingBottom: '72px' } }, [
           h('div', { key: 'h', style: S.between }, [
             h('span', { key: 't', style: { ...S.name, fontSize: '16px' } }, draft.id ? '编辑预设' : '新建预设'),
-            draft.id ? h(Btn, { key: 'c', onClick: () => { setPreview(null); setDraft(emptyDraft()) } }, '新建 / 取消编辑') : null,
+            draft.id ? h(Btn, { key: 'c', onClick: () => { selection.current++; setPreview(null); setDraft(emptyDraft()) } }, '新建 / 取消编辑') : null,
           ]),
 
           h(Section, { key: 'sec-basic', title: '基础设定', defaultOpen: true }, [
@@ -1646,8 +1900,11 @@ window.__ModuleLoader__.load({
               h('div', { key: 'g', style: { ...S.grid, marginBottom: '12px' } }, [
                 h(Field, { key: 'a', label: '预设名称' }, h('input', { style: S.input, value: draft.name, placeholder: '留空则使用角色名', onChange: (e) => set({ name: e.target.value }) })),
                 h(Field, { key: 'b', label: '角色卡' }, h('select', { style: S.select, value: draft.cardId, onChange: async (e) => {
+                  const token = ++selection.current
                   const nextCardId = e.target.value; let dtl = null
                   try { if (nextCardId) dtl = await ensureCardDetail(nextCardId) } catch (error) { notify(String((error && error.message) || error), 'error') }
+                  if (token !== selection.current) return
+                  setPreview(null)
                   const nextGreetings = getGreetingsFromDetail(dtl)
                   setDraft((d) => ({ ...d, cardId: nextCardId, greetingIndex: Number.isInteger(d.greetingIndex) && d.greetingIndex < nextGreetings.length ? d.greetingIndex : null }))
                 } }, [
@@ -1655,24 +1912,29 @@ window.__ModuleLoader__.load({
                   ...state.cards.map((card) => h('option', { key: card.id, value: card.id }, card.name)),
                 ])),
               ]),
-              h(Field, { key: 'persona', label: '绑定人格（阿尔兹海默）' }, [
+              h(Field, { key: 'persona', label: '绑定人格 · 生命档案' }, [
                 h('div', { key: 'row', style: { ...S.row, alignItems: 'stretch' } }, [
-                  h('select', {
-                    style: { ...S.select, flex: '1 1 auto' },
+                  h('select', { key: 'persona',
+                    style: { ...S.select, flex: '1 1 140px', minWidth: 0 },
                     value: draft.personaId,
                     onChange: (e) => set({ personaId: e.target.value })
                   }, [
                     h('option', { key: '', value: '' }, '— 不绑定（普通模式） —'),
                     ...state.personas.map((p) => h('option', { key: p.id, value: p.id }, `${p.name}（第 ${p.generation} 世）`))
                   ]),
-                  h(Btn, {
+                  h(Btn, { key: 'create', disabled: creating,
                     onClick: async () => {
+                      const token = selection.current
+                      const name = draft.name.trim() || cardsById.get(draft.cardId)?.name || '新人格'
+                      setCreating(true)
                       try {
-                        const res = await call('/persona/create', { cardId: draft.cardId, name: draft.name });
-                        notify('人格已创建并绑定');
-                        set({ personaId: res.persona.id });
-                        await reload();
-                      } catch (e) { notify(String(e.message), 'error') }
+                        const res = await call('/persona/create', { cardId: draft.cardId, name })
+                        if (token === selection.current && draftRef.current.personaId === draft.personaId) {
+                          set({ personaId: res.persona.id })
+                          notify('人格已选中，保存预设后绑定生效。')
+                        } else notify('人格已创建，可在列表中选择。')
+                        await reload()
+                      } catch (e) { notify(e.message, 'error') } finally { setCreating(false) }
                     }
                   }, '+ 新建人格')
                 ])
@@ -1715,15 +1977,15 @@ window.__ModuleLoader__.load({
               ]),
             ]),
             h('div', { key: 'wb', style: { marginTop: '16px' } }, [
-              h('div', { key: 'l', style: { ...S.label, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [h('span', null, `世界书（${draft.worldbookIds.length} 已选）`), h(Btn, { key: 't', onClick: () => setWbExpanded(!wbExpanded) }, wbExpanded ? '收起列表' : '选择…')]),
-              draft.worldbookIds.length > 0 ? h('div', { key: 's', style: { ...S.muted, marginBottom: '8px' } }, draft.worldbookIds.map((id) => (state.worldbooks.find((b) => b.id === id) || {}).name || id).join('、')) : null,
-              wbExpanded ? (state.worldbooks.length === 0 ? h('div', { key: 'e', style: S.muted }, '还没有世界书。') : h('div', { key: 'g', style: S.grid }, state.worldbooks.map((book) => h('label', { key: book.id, style: S.check }, [h('input', { type: 'checkbox', checked: draft.worldbookIds.includes(book.id), onChange: () => toggle('worldbookIds', book.id) }), h('span', null, `${book.name}（${book.entryCount}）`)])))) : null,
+              h('div', { key: 'l', style: { ...S.label, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [h('span', { key: 'label' }, `世界书（${draft.worldbookIds.length} 已选）`), h(Btn, { key: 't', onClick: () => setWbExpanded(!wbExpanded) }, wbExpanded ? '收起列表' : '选择…')]),
+              draft.worldbookIds.length > 0 ? h('div', { key: 's', style: { ...S.muted, marginBottom: '8px' } }, draft.worldbookIds.map((id) => (booksById.get(id) || {}).name || id).join('、')) : null,
+              wbExpanded ? (state.worldbooks.length === 0 ? h('div', { key: 'e', style: S.muted }, '还没有世界书。') : h('div', { key: 'g', style: S.grid }, state.worldbooks.map((book) => h('label', { key: book.id, style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.worldbookIds.includes(book.id), onChange: () => toggle('worldbookIds', book.id) }), h('span', { key: 'label' }, `${book.name}（${book.entryCount}）`)])))) : null,
             ]),
 
             h('div', { key: 'sk', style: { marginTop: '16px' } }, [
-              h('div', { key: 'l', style: { ...S.label, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [h('span', null, `技能（${draft.skillNames.length} 已选）`), h(Btn, { key: 't', onClick: () => setSkExpanded(!skExpanded) }, skExpanded ? '收起列表' : '选择…')]),
+              h('div', { key: 'l', style: { ...S.label, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [h('span', { key: 'label' }, `技能（${draft.skillNames.length} 已选）`), h(Btn, { key: 't', onClick: () => setSkExpanded(!skExpanded) }, skExpanded ? '收起列表' : '选择…')]),
               draft.skillNames.length > 0 ? h('div', { key: 's', style: { ...S.muted, marginBottom: '8px' } }, draft.skillNames.join('、')) : null,
-              skExpanded ? (state.skills.length === 0 ? h('div', { key: 'e', style: S.muted }, '本机没有可用的 Skill。') : h('div', { key: 'g', style: S.grid }, state.skills.map((skill) => h('label', { key: skill.name, style: S.check, title: skill.description }, [h('input', { type: 'checkbox', checked: draft.skillNames.includes(skill.name), onChange: () => toggle('skillNames', skill.name) }), h('span', null, skill.name)])))) : null,
+              skExpanded ? (state.skills.length === 0 ? h('div', { key: 'e', style: S.muted }, '本机没有可用的 Skill。') : h('div', { key: 'g', style: S.grid }, state.skills.map((skill) => h('label', { key: skill.name, style: S.check, title: skill.description }, [h('input', { key: 'input', type: 'checkbox', checked: draft.skillNames.includes(skill.name), onChange: () => toggle('skillNames', skill.name) }), h('span', { key: 'label' }, skill.name)])))) : null,
             ]),
           ]),
 
@@ -1736,13 +1998,13 @@ window.__ModuleLoader__.load({
               h('div', { key: 'mode', style: { marginBottom: '8px' } }, [
                 h('span', { key: 'l', style: S.label }, '工具模式'),
                 h('div', { key: 'r', style: S.row }, [
-                  h('label', { key: 'all', style: S.check }, [h('input', { type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'all', onChange: () => setDraft((d) => ({ ...d, toolsMode: 'all', blocks: { ...d.blocks, agency: { ...(d.blocks.agency || {}), enabled: true } } })) }), h('span', null, '允许全部')]),
-                  h('label', { key: 'wl', style: S.check }, [h('input', { type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'allowlist', onChange: () => setDraft((d) => ({ ...d, toolsMode: 'allowlist', blocks: { ...d.blocks, agency: { ...(d.blocks.agency || {}), enabled: true } } })) }), h('span', null, '只允许白名单')]),
-                  h('label', { key: 'none', style: S.check }, [h('input', { type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'none', onChange: () => set({ toolsMode: 'none' }) }), h('span', null, '全部禁用')]),
+                  h('label', { key: 'all', style: S.check }, [h('input', { key: 'input', type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'all', onChange: () => setDraft((d) => ({ ...d, toolsMode: 'all', blocks: { ...d.blocks, agency: { ...(d.blocks.agency || {}), enabled: true } } })) }), h('span', { key: 'label' }, '允许全部')]),
+                  h('label', { key: 'wl', style: S.check }, [h('input', { key: 'input', type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'allowlist', onChange: () => setDraft((d) => ({ ...d, toolsMode: 'allowlist', blocks: { ...d.blocks, agency: { ...(d.blocks.agency || {}), enabled: true } } })) }), h('span', { key: 'label' }, '只允许白名单')]),
+                  h('label', { key: 'none', style: S.check }, [h('input', { key: 'input', type: 'radio', name: 'toolsMode', checked: draft.toolsMode === 'none', onChange: () => set({ toolsMode: 'none' }) }), h('span', { key: 'label' }, '全部禁用')]),
                 ]),
               ]),
               draft.toolsMode !== 'none' ? h('div', { key: 'opts', style: { paddingLeft: '24px', marginTop: '8px' } }, [
-                h('label', { key: 'ws', style: S.check }, [h('input', { type: 'checkbox', checked: draft.workspaceEnabled !== false, onChange: (e) => set({ workspaceEnabled: e.target.checked }) }), h('span', null, '为每个对话建立专属工作区')]),
+                h('label', { key: 'ws', style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.workspaceEnabled !== false, onChange: (e) => set({ workspaceEnabled: e.target.checked }) }), h('span', { key: 'label' }, '为每个对话建立专属工作区')]),
                 draft.workspaceEnabled !== false ? h('div', { key: 'wsp', style: { marginTop: '8px' } }, [h('span', { key: 'l', style: S.label }, '工作区前缀'), h('input', { key: 'i', style: { ...S.input, maxWidth: '280px' }, value: draft.workspacePrefix, placeholder: 'Bard_World', onChange: (e) => set({ workspacePrefix: e.target.value }) })]) : null,
                 draft.toolsMode === 'allowlist' ? h('details', { key: 'tools-allow', style: { marginTop: '12px' }, open: true }, [
                   h('summary', { key: 's', style: { cursor: 'pointer', fontSize: '12px', color: 'var(--dsw-alias-label-secondary)' } }, `工具白名单（${draft.toolAllowlist.length} / ${availableTools.length} 已选）`),
@@ -1758,19 +2020,19 @@ window.__ModuleLoader__.load({
                         scheduleAutoSave()
                       } }, '反选'),
                     ]),
-                    h('div', { key: 'g', style: { ...S.grid, marginTop: '4px' } }, availableTools.map((name) => h('label', { key: name, style: S.check }, [h('input', { type: 'checkbox', checked: draft.toolAllowlist.includes(name), onChange: () => toggle('toolAllowlist', name) }), h('span', null, name)]))),
+                    h('div', { key: 'g', style: { ...S.grid, marginTop: '4px' } }, availableTools.map((name) => h('label', { key: name, style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.toolAllowlist.includes(name), onChange: () => toggle('toolAllowlist', name) }), h('span', { key: 'label' }, name)]))),
                   ]),
                 ]) : null,
               ]) : null,
             ]),
 
             h('div', { key: 'sections', style: { marginBottom: '16px' } }, [
-              h('label', { key: 't', style: S.check }, [h('input', { type: 'checkbox', checked: draft.keepSectionsEnabled, onChange: (e) => setDraft((d) => ({ ...d, keepSectionsEnabled: e.target.checked, ...(e.target.checked ? { complete: false } : {}) })) }), h('span', { key: 'l', style: { fontWeight: 600 } }, '启用 Section 白名单')]),
+              h('label', { key: 't', style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.keepSectionsEnabled, onChange: (e) => setDraft((d) => ({ ...d, keepSectionsEnabled: e.target.checked, ...(e.target.checked ? { complete: false } : {}) })) }), h('span', { key: 'l', style: { fontWeight: 600 } }, '启用 Section 白名单')]),
               draft.keepSectionsEnabled ? h('div', { key: 'b', style: { paddingLeft: '24px', marginTop: '8px' } }, [
                 (() => {
                   if (availableSections.length === 0) return h('div', { key: 'e', style: S.muted }, '尚未采集到 section 清单。')
                   const groups = splitSections(availableSections, bardRequiredSections, toolSectionPrefix)
-                  const renderRow = (s, checked, disabled, onChange) => h('label', { key: s.name, style: { ...S.check, opacity: disabled ? 0.6 : 1 } }, [h('input', { type: 'checkbox', checked, disabled, onChange: disabled ? undefined : (e) => onChange(e.target.checked) }), h('span', null, ` ${s.name} (${s.chars})`)])
+                  const renderRow = (s, checked, disabled, onChange) => h('label', { key: s.name, style: { ...S.check, opacity: disabled ? 0.6 : 1 } }, [h('input', { key: 'input', type: 'checkbox', checked, disabled, onChange: disabled ? undefined : (e) => onChange(e.target.checked) }), h('span', { key: 'label' }, ` ${s.name} (${s.chars})`)])
                   return [
                     groups.required.length > 0 ? h('div', { key: 'req', style: { marginTop: '6px' } }, [h('div', { key: 'l', style: S.label }, 'Bard 必需'), h('div', { key: 'g', style: S.grid }, groups.required.map((s) => renderRow(s, true, true, () => {})))]) : null,
                     groups.tools.length > 0 ? h('div', { key: 'tool', style: { marginTop: '12px' } }, [h('div', { key: 'l', style: S.label }, '工具相关'), h('div', { key: 'g', style: S.grid }, groups.tools.map((s) => renderRow(s, toolSectionChecked(s.name, draft, toolSectionPrefix), true, () => {})))]) : null,
@@ -1784,10 +2046,10 @@ window.__ModuleLoader__.load({
             h(Field, { key: 'ei', label: '附加作者指令' }, h(AutoResizeTextarea, { style: { ...S.input, minHeight: '80px' }, value: draft.extraInstructions, placeholder: '例如：多用环境描写；不要替玩家决定行动。', onChange: (e) => set({ extraInstructions: e.target.value }) })),
 
             h('div', { key: 'adv', style: { ...S.grid, marginTop: '16px' } }, [
-              h('label', { key: 'c', style: S.check }, [h('input', { type: 'checkbox', checked: draft.complete, onChange: (e) => setDraft((d) => ({ ...d, complete: e.target.checked, ...(e.target.checked ? { keepSectionsEnabled: false, keepSections: [] } : {}) })) }), h('span', { key: 't' }, '完全接管系统提示（complete）')]),
-              h('label', { key: 'r', style: S.check }, [h('input', { type: 'checkbox', checked: draft.includeRuntimeContext, onChange: (e) => set({ includeRuntimeContext: e.target.checked }) }), h('span', { key: 't' }, '注入运行环境信息')]),
-              h('div', { key: 'n1', style: S.row }, [h('span', { style: S.label }, '世界书最多条数'), h('input', { type: 'number', style: { ...S.input, width: '80px' }, value: draft.maxEntries, onChange: (e) => set({ maxEntries: Number(e.target.value) || 12 }) })]),
-              h('div', { key: 'n2', style: S.row }, [h('span', { style: S.label }, '最多字符数'), h('input', { type: 'number', style: { ...S.input, width: '100px' }, value: draft.maxChars, onChange: (e) => set({ maxChars: Number(e.target.value) || 6000 }) })]),
+              h('label', { key: 'c', style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.complete, onChange: (e) => setDraft((d) => ({ ...d, complete: e.target.checked, ...(e.target.checked ? { keepSectionsEnabled: false, keepSections: [] } : {}) })) }), h('span', { key: 't' }, '完全接管系统提示（complete）')]),
+              h('label', { key: 'r', style: S.check }, [h('input', { key: 'input', type: 'checkbox', checked: draft.includeRuntimeContext, onChange: (e) => set({ includeRuntimeContext: e.target.checked }) }), h('span', { key: 't' }, '注入运行环境信息')]),
+              h('div', { key: 'n1', style: S.row }, [h('span', { key: 'label', style: S.label }, '世界书最多条数'), h('input', { key: 'input', type: 'number', style: { ...S.input, width: '80px' }, value: draft.maxEntries, onChange: (e) => set({ maxEntries: Number(e.target.value) || 12 }) })]),
+              h('div', { key: 'n2', style: S.row }, [h('span', { key: 'label', style: S.label }, '最多字符数'), h('input', { key: 'input', type: 'number', style: { ...S.input, width: '100px' }, value: draft.maxChars, onChange: (e) => set({ maxChars: Number(e.target.value) || 6000 }) })]),
             ]),
           ]),
 
@@ -1832,7 +2094,7 @@ window.__ModuleLoader__.load({
             ...state.presets.map((preset) => {
               const mode = readToolsMode(preset.options)
               const toolsSummary = mode === 'none' ? '禁用工具' : mode === 'allowlist' ? `白名单 ${Array.isArray(preset.options.toolAllowlist) ? preset.options.toolAllowlist.length : 0} 项` : ''
-              const card = state.cards.find(c => c.id === preset.cardId)
+              const card = cardsById.get(preset.cardId)
               const portrait = card && card.portrait ? card.portrait : null
               
               return h('div', { 
@@ -1899,6 +2161,14 @@ window.__ModuleLoader__.load({
 
     const TABS = [{ id: 'cards', label: '角色卡' }, { id: 'worldbooks', label: '世界书' }, { id: 'skills', label: '技能' }, { id: 'presets', label: '预设' }, { id: 'creator', label: '女娲' }]
 
+    const studioTitles = {
+      cards: ['角色卡', '导入或编辑角色，选择故事开始时的第一句话。'],
+      worldbooks: ['世界书', '整理场景、人物与关键词，让故事在恰当的时候展开。'],
+      skills: ['技能', '浏览宿主提供的技能，在预设中选择要交给角色的能力。'],
+      presets: ['对话预设', '选择角色与世界。绑定人格后，她的经历会延续到下一次相遇。'],
+      creator: ['女娲', '从一张空白角色卡或一本世界书开始。'],
+    }
+
     function MoonIcon(props) {
       const isBard = props.view === 'bard'
       return h('div', { 
@@ -1909,41 +2179,41 @@ window.__ModuleLoader__.load({
           transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)' 
         } 
       }, [
-        h('svg', { width: 28, height: 28, viewBox: '0 0 24 24', style: { display: 'block' } }, [
+        h('svg', { key: 'moon', width: 28, height: 28, viewBox: '0 0 24 24', style: { display: 'block' } }, [
           h('defs', { key: 'defs' }, [
-            h('radialGradient', { id: 'moon-grad-full', cx: '40%', cy: '40%', r: '60%' }, [
-              h('stop', { offset: '0%', stopColor: '#fef08a' }),
-              h('stop', { offset: '100%', stopColor: '#ca8a04' })
+            h('radialGradient', { key: 'fullGradient', id: 'moon-grad-full', cx: '40%', cy: '40%', r: '60%' }, [
+              h('stop', { key: 'start', offset: '0%', stopColor: '#fef08a' }),
+              h('stop', { key: 'end', offset: '100%', stopColor: '#ca8a04' })
             ]),
-            h('radialGradient', { id: 'moon-grad-crescent', cx: '30%', cy: '30%', r: '70%' }, [
-              h('stop', { offset: '0%', stopColor: '#e4e4e7' }),
-              h('stop', { offset: '100%', stopColor: '#71717a' })
+            h('radialGradient', { key: 'crescentGradient', id: 'moon-grad-crescent', cx: '30%', cy: '30%', r: '70%' }, [
+              h('stop', { key: 'start', offset: '0%', stopColor: '#e4e4e7' }),
+              h('stop', { key: 'end', offset: '100%', stopColor: '#71717a' })
             ]),
-            h('filter', { id: 'moon-glow' }, [
-              h('feGaussianBlur', { stdDeviation: '1.5', result: 'blur' }),
-              h('feComposite', { in: 'SourceGraphic', in2: 'blur', operator: 'over' })
+            h('filter', { key: 'glow', id: 'moon-glow' }, [
+              h('feGaussianBlur', { key: 'blur', stdDeviation: '1.5', result: 'blur' }),
+              h('feComposite', { key: 'composite', in: 'SourceGraphic', in2: 'blur', operator: 'over' })
             ])
           ]),
           isBard
             ? h('g', { key: 'full' }, [
                 // 光晕
-                h('circle', { cx: 12, cy: 12, r: 10, fill: '#fbbf24', opacity: '0.15', filter: 'url(#moon-glow)' }),
+                h('circle', { key: 'halo', cx: 12, cy: 12, r: 10, fill: '#fbbf24', opacity: '0.15', filter: 'url(#moon-glow)' }),
                 // 月亮本体
-                h('circle', { cx: 12, cy: 12, r: 8, fill: 'url(#moon-grad-full)' }),
+                h('circle', { key: 'disc', cx: 12, cy: 12, r: 8, fill: 'url(#moon-grad-full)' }),
                 // 环形山细节
-                h('circle', { cx: 9, cy: 9, r: 1.5, fill: '#a16207', opacity: '0.2' }),
-                h('circle', { cx: 14, cy: 10, r: 2.5, fill: '#a16207', opacity: '0.15' }),
-                h('circle', { cx: 10, cy: 14, r: 1.8, fill: '#a16207', opacity: '0.2' }),
-                h('circle', { cx: 14.5, cy: 14.5, r: 1.2, fill: '#a16207', opacity: '0.25' }),
+                h('circle', { key: 'crater1', cx: 9, cy: 9, r: 1.5, fill: '#a16207', opacity: '0.2' }),
+                h('circle', { key: 'crater2', cx: 14, cy: 10, r: 2.5, fill: '#a16207', opacity: '0.15' }),
+                h('circle', { key: 'crater3', cx: 10, cy: 14, r: 1.8, fill: '#a16207', opacity: '0.2' }),
+                h('circle', { key: 'crater4', cx: 14.5, cy: 14.5, r: 1.2, fill: '#a16207', opacity: '0.25' }),
               ])
             : h('g', { key: 'crescent' }, [
                 // 光晕
-                h('path', { d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z', fill: '#e4e4e7', opacity: '0.1', filter: 'url(#moon-glow)' }),
+                h('path', { key: 'halo', d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z', fill: '#e4e4e7', opacity: '0.1', filter: 'url(#moon-glow)' }),
                 // 弦月本体
-                h('path', { d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z', fill: 'url(#moon-grad-crescent)' }),
+                h('path', { key: 'moon', d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z', fill: 'url(#moon-grad-crescent)' }),
                 // 少许星星点缀
-                h('circle', { cx: 16, cy: 6, r: 0.8, fill: '#fff', opacity: '0.6' }),
-                h('circle', { cx: 19, cy: 9, r: 0.5, fill: '#fff', opacity: '0.4' }),
+                h('circle', { key: 'star1', cx: 16, cy: 6, r: 0.8, fill: '#fff', opacity: '0.6' }),
+                h('circle', { key: 'star2', cx: 19, cy: 9, r: 0.5, fill: '#fff', opacity: '0.4' }),
               ])
         ])
       ])
@@ -1958,10 +2228,22 @@ window.__ModuleLoader__.load({
       const [creatorBook, setCreatorBook] = useState(null)
 
       const notify = useCallback((text, kind) => { setNotice({ text, kind: kind === 'error' ? 'error' : 'info' }) }, [])
+      const request = useRef(0)
       const load = useCallback(async (silent) => {
-        try { const next = await call('/state'); setState(next); setFailure(''); return next }
-        catch (error) { if (!silent) setFailure(String((error && error.message) || error)); return undefined }
-      }, [])
+        const id = ++request.current
+        try {
+          const next = await call('/state')
+          if (id !== request.current) return
+          setState(next)
+          setFailure('')
+          return next
+        } catch (error) {
+          if (id !== request.current) return
+          const message = String(error?.message || error)
+          if (silent) notify('刷新失败：' + message, 'error')
+          else setFailure(message)
+        }
+      }, [notify])
 
       useEffect(() => {
         let live = true
@@ -1987,13 +2269,19 @@ window.__ModuleLoader__.load({
         if (cardDetails[id]) return cardDetails[id]
         if (inflightCardDetails.current.has(id)) return inflightCardDetails.current.get(id)
         const promise = call('/card/detail', { id }).then((result) => {
-          setCardDetails((prev) => ({ ...prev, [id]: result.card })); return result.card
-        }).finally(() => { inflightCardDetails.current.delete(id) })
+          if (inflightCardDetails.current.get(id) === promise) {
+            setCardDetails((prev) => ({ ...prev, [id]: result.card }))
+          }
+          return result.card
+        }).finally(() => {
+          if (inflightCardDetails.current.get(id) === promise) inflightCardDetails.current.delete(id)
+        })
         inflightCardDetails.current.set(id, promise); return promise
       }, [cardDetails])
 
       const invalidateCardDetail = useCallback((id) => {
         if (typeof id !== 'string' || id.length === 0) return
+        inflightCardDetails.current.delete(id)
         setCardDetails((prev) => { if (!prev[id]) return prev; const next = { ...prev }; delete next[id]; return next })
       }, [])
 
@@ -2009,73 +2297,53 @@ window.__ModuleLoader__.load({
       const common = { state, reload, notify, cardDetails, ensureCardDetail, invalidateCardDetail }
 
       return h('div', { className: `dsh-bard-scope ${view === 'alzheimer' ? 'dsh-bard-dark' : ''}`, style: { ...S.page, position: 'relative' } }, [
-        // 柔蒙版层：暗面视图下缓缓浮现
-        h('div', {
-          key: 'soft-mask',
-          style: {
-            position: 'absolute',
-            top: '-20px', left: '-20px', right: '-20px', bottom: '-240px',
-            pointerEvents: 'none',
-            zIndex: 0,
-            background: 'radial-gradient(ellipse at 15% 8%, rgba(10,10,12,0) 0%, rgba(10,10,12,0.88) 55%, rgba(10,10,12,0.94) 100%)',
-            opacity: view === 'alzheimer' ? 1 : 0,
-            transition: 'opacity 0.8s ease-in-out',
-            borderRadius: 'inherit'
-          }
-        }),
+        h('div', { key: 'content' }, [
+          h('div', { key: 'head', className: 'bd-bar' },
+            h('div', { className: 'bd-brand' }, h(MoonIcon, { view }), '吟游', h('small', null, 'BARD')),
+            h('div', { className: 'bd-switch', role: 'group', 'aria-label': '切换空间' },
+              h('button', { type: 'button', 'aria-pressed': view === 'bard', onClick: () => setView('bard') }, '创作'),
+              h('button', { type: 'button', 'aria-pressed': view === 'alzheimer', onClick: () => setView('alzheimer') }, '生命档案'))),
 
-        // 内容层：盖在蒙版之上
-        h('div', { key: 'content', style: { position: 'relative', zIndex: 1 } }, [
-          // 顶部 Header
-          h('div', { key: 'head', style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '16px' } }, [
-            h('div', { key: 'l', className: 'dsh-bard-clickable-title', style: { cursor: 'pointer', userSelect: 'none' }, onClick: () => setView(v => v === 'bard' ? 'alzheimer' : 'bard'), title: view === 'bard' ? '切换到阿尔兹海默' : '回到吟游' }, [
-              h('div', { key: 't', style: { ...S.name, fontSize: '24px', display: 'flex', alignItems: 'center', gap: '10px', letterSpacing: '1px' } }, [
-                view === 'bard' ? '吟游' : '阿尔兹海默',
-                h(MoonIcon, { view, key: 'moon' })
-              ]),
-              h('div', { key: 's', style: { ...S.muted, marginTop: '6px', fontSize: '13px' } }, view === 'bard' ? '导入角色卡与世界书，挂上技能，保存成 DSH 预设后即可开始角色扮演。' : '她的一生。记忆会散，但叙事还在。'),
-            ]),
-            h('div', { key: 'r', style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
-              view === 'bard' 
-                ? h('div', { style: { display: 'flex', gap: '8px' } }, [
-                    h('span', { key: 'cards', style: { fontSize: '12px', background: 'var(--dsw-alias-bg-layer-2)', padding: '4px 10px', borderRadius: '20px', color: 'var(--dsw-alias-label-secondary)' } }, `${counts.cards} 角色卡`),
-                    h('span', { key: 'books', style: { fontSize: '12px', background: 'var(--dsw-alias-bg-layer-2)', padding: '4px 10px', borderRadius: '20px', color: 'var(--dsw-alias-label-secondary)' } }, `${counts.worldbooks} 世界书`),
-                    h('span', { key: 'skills', style: { fontSize: '12px', background: 'var(--dsw-alias-bg-layer-2)', padding: '4px 10px', borderRadius: '20px', color: 'var(--dsw-alias-label-secondary)' } }, `${counts.skills} 技能`),
-                    h('span', { key: 'presets', style: { fontSize: '12px', background: 'var(--dsw-alias-brand-primary)', color: '#fff', padding: '4px 10px', borderRadius: '20px', fontWeight: 600 } }, `${counts.presets} 预设`),
-                  ])
-                : h('div', { key: 'c', style: S.row }, [
-                    state.debugMode ? h(Btn, { key: 'dbg', onClick: () => window.open('http://127.0.0.1:3758', '_blank') }, '⏱️ 时间加速') : null,
-                    h('span', { key: 'c', style: { fontSize: '12px', background: 'var(--dsw-alias-bg-layer-2)', padding: '4px 10px', borderRadius: '20px', color: 'var(--dsw-alias-label-secondary)' } }, `${state.personas?.length || 0} 个人格`)
-                  ])
-            ]),
-          ]),
-
-          notice ? h('div', { key: 'n', style: { ...(notice.kind === 'error' ? S.alert : S.ok), display: 'flex', alignItems: 'flex-start', gap: '12px' } }, [
+          notice ? h('div', { key: 'n', role: notice.kind === 'error' ? 'alert' : 'status', style: { ...(notice.kind === 'error' ? S.alert : S.ok), display: 'flex', alignItems: 'flex-start', gap: '12px' } }, [
             h('span', { key: 't', style: { flex: '1 1 auto', minWidth: 0 } }, notice.text),
             h('button', { key: 'x', type: 'button', 'aria-label': '关闭提示', onClick: () => setNotice(null), style: { flex: '0 0 auto', display: 'flex', border: 'none', background: 'transparent', cursor: 'pointer', color: 'inherit', padding: '2px', marginTop: '2px', opacity: 0.7 } }, h(Icon, { name: 'close', size: 11 })),
           ]) : null,
 
           state.errors && state.errors.length > 0 ? h('div', { key: 'se', style: S.alert }, state.errors.map((line, at) => h('div', { key: at }, line))) : null,
 
-          view === 'bard' ? [
-            h('div', { key: 'tabs', className: 'dsh-bard-tabs-wrap', role: 'tablist' }, TABS.map((item) => h('button', {
+          // 查看生命档案时保留创作组件，避免丢弃未保存的草稿。
+          h('div', { key: 'studio', hidden: view !== 'bard' }, [
+            h('div', { key: 'tabs', className: 'dsh-bard-tabs-wrap', role: 'tablist', 'aria-label': '吟游设置' }, TABS.map((item) => h('button', {
               key: item.id, type: 'button', role: 'tab', 'aria-selected': tab === item.id ? 'true' : 'false',
               className: `dsh-bard-tab${tab === item.id ? ' dsh-bard-tab-active' : ''}`,
+              tabIndex: tab === item.id ? 0 : -1,
               onClick: () => setTab(item.id),
-            }, item.label))),
+              onKeyDown: (e) => {
+                const i = TABS.indexOf(item)
+                const n = TABS.length
+                const next = { ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n, Home: 0, End: n - 1 }[e.key]
+                if (!Number.isInteger(next)) return
+                e.preventDefault()
+                e.currentTarget.parentElement.children[next].focus()
+                setTab(TABS[next].id)
+              },
+            }, item.label, counts[item.id] != null ? h('small', { style: { marginLeft: 6, opacity: 0.75 } }, counts[item.id]) : null))),
 
+            h('header', { key: 'intro', className: 'bd-studio' }, h(MoonLake),
+              h('h2', null, studioTitles[tab][0]), h('p', null, studioTitles[tab][1])),
             tab === 'cards' ? h(CardsTab, { key: 'c', ...common, onExtractBook: (book) => { setCreatorBook(book ? { ...book, __ts: Date.now() } : null); setTab('creator') } })
               : tab === 'worldbooks' ? h(BooksTab, { key: 'w', ...common })
                 : tab === 'skills' ? h(SkillsTab, { key: 'k', ...common })
                   : tab === 'presets' ? h(PresetsTab, { key: 'p', ...common })
                     : h(CreatorTab, { key: 'crt', ...common, initialBook: creatorBook }),
-          ] : h(AlzheimerContent, {
-            key: 'alzheimer',
+          ]),
+          view === 'alzheimer' && h('div', { key: 'archive', className: 'bd-life' }, h(AlzheimerContent, {
+            onChange: reload,
             onNavigateToPresets: () => {
               setView('bard');
               setTab('presets');
             }
-          }),
+          })),
         ]),
       ])
     }

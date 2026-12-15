@@ -113,7 +113,8 @@ test('forceMigrate - 上一章的 summary 为空时用记得最牢的那条兜�
   const reborn = readPersona(p.id)
   const chapter = reborn.narrative.chapters[0]
   assert.ok(chapter.summary.includes('第 8 条记忆'), `兜底 summary 应引用最重的那条记忆，实际：${chapter.summary}`)
-  assert.ok(chapter.farewell.includes('第 8 条记忆'), 'farewell 也该带上那条记忆')
+  assert.equal(chapter.interrupted, true)
+  assert.equal(chapter.farewell, '', '系统不能代写遗言')
   assert.notStrictEqual(chapter.endedAt, null, '旧章节应当封笔')
 })
 

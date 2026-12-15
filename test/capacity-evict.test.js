@@ -32,6 +32,7 @@ function setup() {
 
 test('挤出时碎片进沉积池 + maintenance_log 记录 capacity', async () => {
   const { p, db, map, exec } = setup()
+  db.prepare("INSERT INTO edges(persona_id,source_id,target_id,relation_type,created_at) VALUES (?, 'mem-0','mem-1','causal',?)").run(p.id, Date.now())
   await map.get('remember').execute({ text: '新的记忆' }, exec)
 
   const sedimentPath = path.join(TEST_HOME, 'bard', 'sediment.json')
